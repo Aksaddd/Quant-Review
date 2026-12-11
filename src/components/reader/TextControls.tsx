@@ -27,6 +27,8 @@ export default function TextControls() {
   const { settings, setFontSize, setFontFamily, setLineHeight, setLetterSpacing, setTheme, setMathScale, reset } = useTextSettings();
   const accent         = useReadingSettingsStore((s) => s.accent);
   const setAccent      = useReadingSettingsStore((s) => s.setAccent);
+  const focusMode      = useReadingSettingsStore((s) => s.focusMode);
+  const toggleFocus    = useReadingSettingsStore((s) => s.toggleFocusMode);
   const hapticsEnabled = useReadingSettingsStore((s) => s.hapticsEnabled);
   const setHaptics     = useReadingSettingsStore((s) => s.setHapticsEnabled);
 
@@ -150,6 +152,7 @@ export default function TextControls() {
             />
 
             <Section label="Flow">
+              <ToggleRow label="Focus mode" hint="Dim paragraphs you're not reading" value={focusMode} onChange={toggleFocus} />
               <ToggleRow label="Haptics"    hint="Subtle buzz on key actions"        value={hapticsEnabled} onChange={() => setHaptics(!hapticsEnabled)} />
             </Section>
           </motion.div>
