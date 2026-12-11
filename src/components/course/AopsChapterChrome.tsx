@@ -4,7 +4,6 @@ import { useEffect, useState } from 'react';
 import { Check } from 'lucide-react';
 import ReadingHeader from '@/components/reader/ReadingHeader';
 import ChapterPager, { type ChapterRef } from '@/components/reader/ChapterPager';
-import { useTextSettings } from '@/hooks/useTextSettings';
 import { useAopsStore } from '@/stores/useAopsStore';
 import { useLibraryStore } from '@/stores/useLibraryStore';
 import { AOPS_COURSE_CHAPTERS, aopsHref } from '@/data/aops-course';
@@ -64,16 +63,6 @@ export function AopsChapterHeader({ number, title, meta, intro, sections }: Head
         {done ? <><Check size={14} className="mr-1" /> Read</> : 'Mark as read'}
       </button>
     </ReadingHeader>
-  );
-}
-
-/** Applies the reader's text settings (font, size, theme) to the chapter body. */
-export function AopsReadingBody({ children }: { children: React.ReactNode }) {
-  const { cssVars } = useTextSettings();
-  return (
-    <div className="reading-content" style={cssVars}>
-      {children}
-    </div>
   );
 }
 

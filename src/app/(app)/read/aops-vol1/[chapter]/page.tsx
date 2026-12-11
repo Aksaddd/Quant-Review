@@ -3,6 +3,7 @@ import path from 'node:path';
 import { notFound } from 'next/navigation';
 import { ChevronRight, Images } from 'lucide-react';
 import MarkdownRenderer from '@/components/reader/MarkdownRenderer';
+import ErgoText from '@/components/reader/ErgoText';
 import {
   aopsVol1ChapterByNumber,
   aopsFigureById,
@@ -11,7 +12,7 @@ import {
 } from '@/data/aops-vol1';
 import { AOPS_COURSE_CHAPTERS, PART_OF_CHAPTER, aopsHref } from '@/data/aops-course';
 import { AOPS_CONTENT_DIR as CONTENT_DIR, aopsSectionsOf } from '@/lib/aops-sections';
-import { AopsChapterHeader, AopsReadingBody, AopsChapterFooter } from '@/components/course/AopsChapterChrome';
+import { AopsChapterHeader, AopsChapterFooter } from '@/components/course/AopsChapterChrome';
 
 /**
  * Normalize chapter markdown for rendering and inline figure crops.
@@ -213,11 +214,11 @@ export default async function AopsVol1ChapterPage({
       />
 
       <div className="eu-readbody">
-        <AopsReadingBody>
+        <ErgoText docId={`aops-${chapter.number}`}>
           <article>
             <MarkdownRenderer content={markdown} />
           </article>
-        </AopsReadingBody>
+        </ErgoText>
 
         {/* Source pages from the original textbook. For chapters whose
             figures haven't been extracted into standalone diagrams yet
