@@ -35,6 +35,19 @@ function extractText(node: any): string {
   return '';
 }
 
+/**
+ * Anchor ids for numbered section headings ("1.1 Integer Exponents" →
+ * section-1.1) and end-of-chapter problem sets (→ section-problems), so a
+ * reading's "Sections" menu can jump to them.
+ */
+function headingId(children: any): string | undefined {
+  const text = extractText(children).trim();
+  const num = text.match(/^(\d+\.\d+)\s/);
+  if (num) return `section-${num[1]}`;
+  if (/^Problems to Solve/i.test(text)) return 'section-problems';
+  return undefined;
+}
+
 export default function MarkdownRenderer({ content, className = '' }: MarkdownRendererProps) {
   return (
     <div className={`prose-reading ${className}`}>
@@ -42,6 +55,12 @@ export default function MarkdownRenderer({ content, className = '' }: MarkdownRe
         remarkPlugins={[remarkMath, remarkGfm]}
         rehypePlugins={[rehypeKatex]}
         components={{
+          h1: ({ children, node: _n, ...props }: any) => (
+            <h1 {...props} id={headingId(children)} className="scroll-mt-40">{children}</h1>
+          ),
+          h2: ({ children, node: _n, ...props }: any) => (
+            <h2 {...props} id={headingId(children)} className="scroll-mt-40">{children}</h2>
+          ),
           // Tables — prose-reading css handles internal styling
           table: ({ children }) => (
             <div className="overflow-x-auto my-4">

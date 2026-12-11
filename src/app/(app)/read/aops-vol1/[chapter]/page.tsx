@@ -1,22 +1,17 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ChevronLeft, ChevronRight, Sparkles, Images } from 'lucide-react';
+import { ChevronRight, Images } from 'lucide-react';
 import MarkdownRenderer from '@/components/reader/MarkdownRenderer';
 import {
-  aopsVol1Chapters,
   aopsVol1ChapterByNumber,
   aopsFigureById,
   aopsFiguresOfChapter,
   type AopsChapter,
 } from '@/data/aops-vol1';
-
-const CONTENT_DIR = path.join(
-  process.cwd(),
-  'content',
-  'The Art of Problem solving Volume 1: the BASICS by Sandor Lehoczky Richard Ruszyk',
-);
+import { AOPS_COURSE, AOPS_COURSE_CHAPTERS, PART_OF_CHAPTER, aopsHref } from '@/data/aops-course';
+import { AOPS_CONTENT_DIR as CONTENT_DIR, aopsSectionsOf } from '@/lib/aops-sections';
+import { AopsChapterHeader, AopsReadingBody, AopsChapterFooter } from '@/components/course/AopsChapterChrome';
 
 /**
  * Normalize chapter markdown for rendering and inline figure crops.
@@ -196,91 +191,49 @@ export default async function AopsVol1ChapterPage({
   const next = aopsVol1ChapterByNumber[num + 1];
   const markdown = loadChapterMarkdown(chapter);
 
+  const sections = aopsSectionsOf(chapter);
+  const part = PART_OF_CHAPTER[chapter.number];
+  const numbered = sections.filter((s) => s.id !== 'problems').length;
+  const hasProblems = sections.some((s) => s.id === 'problems');
+  const intro = [
+    part ? `Part: ${part.title}.` : null,
+    numbered ? `${numbered} section${numbered === 1 ? '' : 's'}${hasProblems ? ' and a problem set' : ''}.` : null,
+    chapter.highlight ? 'A high-value chapter for quant prep.' : null,
+  ].filter(Boolean).join(' ');
+  const ref = (c?: AopsChapter) => (c ? { number: c.number, title: c.title, href: aopsHref.chapter(c.number) } : undefined);
+
   return (
-    <div className="max-w-3xl mx-auto px-6 py-10">
-      {/* Breadcrumb */}
-      <nav className="flex items-center gap-2 text-[12px] text-[#6e6e73] mb-6">
-        <Link href="/read/aops-vol1" className="hover:text-[#1d1d1f]">
-          AoPS Vol. 1
-        </Link>
-        <ChevronRight size={12} />
-        <span className="text-[#86868b]">Chapter {chapter.number}</span>
-      </nav>
-
-      {/* Title */}
-      <header className="mb-8">
-        <div className="flex items-center gap-3 mb-3">
-          <span className="text-[11px] font-bold text-[#86868b] tabular-nums">
-            CHAPTER {chapter.number}
-          </span>
-          {chapter.highlight && (
-            <span className="flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#fff4de] text-[#8a5a00]">
-              <Sparkles size={10} />
-              High-value
-            </span>
-          )}
-          <span className="text-[11px] text-[#86868b] tabular-nums">
-            pp {chapter.bookPages[0]}–{chapter.bookPages[1]}
-          </span>
-        </div>
-        <h1 className="text-[26px] font-semibold tracking-tight text-[#1d1d1f] leading-tight">
-          {chapter.title}
-        </h1>
-      </header>
-
-      {/* Body */}
-      <article>
-        <MarkdownRenderer content={markdown} />
-      </article>
-
-      {/* Source pages from the original textbook. For chapters whose
-          figures haven't been extracted into standalone diagrams yet
-          (no entries in figures.json), expand the gallery by default so
-          the page scans are visible without an extra click. */}
-      <SourcePages
-        chapter={chapter}
-        defaultOpen={aopsFiguresOfChapter(chapter.number).length === 0}
+    <div className="reading-page min-h-screen">
+      <AopsChapterHeader
+        number={chapter.number}
+        title={chapter.title}
+        meta={`${AOPS_COURSE.code} · pp ${chapter.bookPages[0]}–${chapter.bookPages[1]}`}
+        intro={intro}
+        sections={sections}
       />
 
-      {/* Prev / Next */}
-      <nav className="mt-12 pt-6 border-t border-[#e8e8ed] flex items-center justify-between">
-        {prev ? (
-          <Link
-            href={`/read/aops-vol1/${prev.number}`}
-            className="flex items-center gap-2 text-[13px] text-[#6e6e73] hover:text-[#1d1d1f] group"
-          >
-            <ChevronLeft size={14} />
-            <span>
-              <span className="block text-[10px] uppercase tracking-wider text-[#86868b]">
-                Previous
-              </span>
-              <span className="block">Ch {prev.number}: {prev.title}</span>
-            </span>
-          </Link>
-        ) : (
-          <span />
-        )}
-        {next ? (
-          <Link
-            href={`/read/aops-vol1/${next.number}`}
-            className="flex items-center gap-2 text-[13px] text-[#6e6e73] hover:text-[#1d1d1f] text-right group"
-          >
-            <span>
-              <span className="block text-[10px] uppercase tracking-wider text-[#86868b]">
-                Next
-              </span>
-              <span className="block">Ch {next.number}: {next.title}</span>
-            </span>
-            <ChevronRight size={14} />
-          </Link>
-        ) : (
-          <span />
-        )}
-      </nav>
+      <div className="eu-readbody">
+        <AopsReadingBody>
+          <article>
+            <MarkdownRenderer content={markdown} />
+          </article>
+        </AopsReadingBody>
+
+        {/* Source pages from the original textbook. For chapters whose
+            figures haven't been extracted into standalone diagrams yet
+            (no entries in figures.json), expand the gallery by default so
+            the page scans are visible without an extra click. */}
+        <SourcePages
+          chapter={chapter}
+          defaultOpen={aopsFiguresOfChapter(chapter.number).length === 0}
+        />
+
+        <AopsChapterFooter number={chapter.number} prev={ref(prev)} next={ref(next)} />
+      </div>
     </div>
   );
 }
 
 export function generateStaticParams() {
-  return aopsVol1Chapters.map((c) => ({ chapter: String(c.number) }));
+  return AOPS_COURSE_CHAPTERS.map((c) => ({ chapter: String(c.number) }));
 }
