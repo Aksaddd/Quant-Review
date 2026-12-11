@@ -3,61 +3,26 @@
 import { useTextSettings } from '@/hooks/useTextSettings';
 import { chapter1Principles } from '@/data/chapter1';
 import MarkdownRenderer from '@/components/reader/MarkdownRenderer';
-import TextControls from '@/components/reader/TextControls';
+import ReadingHeader from '@/components/reader/ReadingHeader';
 import ChapterPager from '@/components/reader/ChapterPager';
-import Link from 'next/link';
-import { ChevronLeft, Lightbulb } from 'lucide-react';
+import { Lightbulb } from 'lucide-react';
 
 export default function Chapter1Page() {
   const { cssVars } = useTextSettings();
 
   return (
-    <div className="bg-[#f5f5f7] min-h-screen">
-      {/* Sticky breadcrumb bar */}
-      <div className="sticky top-0 z-30 bg-white border-b border-[#e8e8ed]">
-        <div className="max-w-4xl mx-auto px-3 sm:px-6 h-12 flex items-center justify-between gap-2 sm:gap-4">
-          <div className="flex items-center gap-1.5 text-xs text-[#86868b] font-medium min-w-0 flex-1">
-            <Link
-              href="/dashboard"
-              aria-label="Back to dashboard"
-              className="lg:hidden w-9 h-9 -ml-1.5 flex items-center justify-center rounded-full text-[#6e6e73] hover:text-[#1d1d1f] hover:bg-[#f2f2f5] transition-colors shrink-0"
-            >
-              <ChevronLeft size={18} />
-            </Link>
-            <span className="hidden sm:inline text-[#6e6e73] font-semibold truncate">Quant Finance Interview Prep</span>
-            <span className="hidden sm:inline">/</span>
-            <span className="text-[#1d1d1f] font-semibold truncate">Chapter 1<span className="hidden sm:inline">: General Principles</span></span>
-          </div>
-          <TextControls />
-        </div>
-      </div>
+    <div className="reading-page min-h-screen">
+      <ReadingHeader
+        number={1}
+        title="General Principles"
+        intro="Before diving into the technical content, this chapter establishes the five principles that separate candidates who get offers from those who don’t. They apply to every interview, whatever the questions."
+        solved={0}
+        total={0}
+        sections={chapter1Principles.map((p) => ({ id: p.id, title: `${p.number}. ${p.title.replace('Principle ' + p.number + ': ', '')}` }))}
+        anchorOf={(id) => id}
+      />
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8">
-        {/* Chapter header */}
-        <div className="bg-white border border-[#e8e8ed] rounded-lg p-6 mb-6">
-          <p className="text-xs font-bold text-[var(--ka-blue)] uppercase tracking-widest mb-1">Chapter 1</p>
-          <h1 className="text-2xl font-extrabold text-[#1d1d1f] mb-2">General Principles</h1>
-          <p className="text-sm text-[#6e6e73] leading-relaxed max-w-2xl">
-            Before diving into the technical content, this chapter establishes the five principles
-            that separate candidates who get offers from those who don't. These principles apply
-            to every interview, regardless of the specific questions asked.
-          </p>
-
-          {/* Principle index pills */}
-          <div className="flex flex-wrap gap-2 mt-4 pt-4 border-t border-[#e8e8ed]">
-            {chapter1Principles.map((p) => (
-              <a
-                key={p.id}
-                href={`#${p.id}`}
-                className="px-2.5 py-1 rounded-full bg-[#f2f2f5] text-[#6e6e73] text-xs font-medium
-                  hover:bg-[var(--ka-blue-light)] hover:text-[var(--ka-blue)] transition-colors"
-              >
-                {p.number}. {p.title.replace('Principle ' + p.number + ': ', '')}
-              </a>
-            ))}
-          </div>
-        </div>
-
+      <div className="eu-readbody">
         {/* Principles */}
         <div className="reading-content space-y-6" style={cssVars}>
           {chapter1Principles.map((principle) => (
@@ -69,7 +34,7 @@ export default function Chapter1Page() {
               {/* Principle header */}
               <div className="px-6 pt-5 pb-4 border-b border-[#e8e8ed] bg-white">
                 <div className="flex items-start gap-3">
-                  <span className="w-8 h-8 rounded-full bg-[var(--ka-blue)] text-white flex items-center justify-center text-sm font-extrabold shrink-0 mt-0.5">
+                  <span className="w-8 h-8 rounded-full bg-[var(--eureka-accent)] text-white flex items-center justify-center text-sm font-extrabold shrink-0 mt-0.5">
                     {principle.number}
                   </span>
                   <div>

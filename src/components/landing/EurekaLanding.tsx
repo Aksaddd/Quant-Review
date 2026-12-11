@@ -45,7 +45,7 @@ export default function EurekaLanding() {
           <Link href="/login" className="eu-acct">
             <User size={18} strokeWidth={1.7} /> Log in
           </Link>
-          <Link href="/dashboard" className="eu-toplink hidden sm:inline">Open library</Link>
+          <Link href="/dashboard" className="eu-toplink hidden sm:inline">QUANT 101</Link>
         </div>
       </header>
 
@@ -53,7 +53,7 @@ export default function EurekaLanding() {
       <section className="eu-hero">
         <h1>Quant Review</h1>
         <p className="tag">A smarter way to prep</p>
-        <Link href="/dashboard" className="eu-enter">Open your library</Link>
+        <Link href="/dashboard" className="eu-enter">Open the course</Link>
 
         <div className="eu-quick">
           <label className="eu-qfield">
@@ -82,7 +82,7 @@ export default function EurekaLanding() {
             )}
           </label>
         </div>
-        <a href="#books" className="eu-hint">Scroll to see the library ↓</a>
+        <a href="#books" className="eu-hint">Scroll to see the books ↓</a>
       </section>
 
       {/* 2. Catalog */}
@@ -151,7 +151,7 @@ export default function EurekaLanding() {
       <section className="eu-cta">
         <h2>One problem at a time.</h2>
         <p>Start with one chapter. Your progress stays on this device, and in your account when you sign in.</p>
-        <Link href="/dashboard" className="eu-enter" style={{ marginTop: 36 }}>Open your library</Link>
+        <Link href="/dashboard" className="eu-enter" style={{ marginTop: 36 }}>Open the course</Link>
       </section>
 
       <footer className="eu-landfoot">

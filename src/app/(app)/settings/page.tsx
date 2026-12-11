@@ -112,7 +112,7 @@ export default function SettingsPage() {
             href="/dashboard"
             className="inline-flex items-center gap-1.5 mb-2 px-2 py-2 -ml-2 min-h-[40px] text-[12px] font-semibold tracking-tight text-[#6e6e73] hover:text-[#1d1d1f] transition-colors"
           >
-            <ChevronLeft size={14} /> Studying Now
+            <ChevronLeft size={14} /> QUANT 101
           </Link>
           <h1 className="eu-big mb-1">Settings</h1>
           <p className="text-sm text-[#6e6e73]">Manage your progress, review queue, and data.</p>

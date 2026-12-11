@@ -43,8 +43,8 @@ export const BOOKS: Book[] = [
     title: 'A Practical Guide to Quantitative Finance Interviews',
     author: 'Xinfeng Zhou',
     subject: 'Quant Interviews',
-    href: '/read/zhou',
-    prefixes: ['/read/zhou', '/read/chapter-'],
+    href: '/read',
+    prefixes: ['/read/chapter-'],
     blurb:
       'Brain teasers, calculus, probability, stochastic processes, finance and algorithms: every problem interactive, tracked and spaced.',
     stats: `7 chapters · ${zhouProblemCount} problems`,

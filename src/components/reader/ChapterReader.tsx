@@ -1,11 +1,10 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import Link from 'next/link';
-import { List, ChevronDown, ChevronRight, CheckCircle2, Circle, ChevronLeft } from 'lucide-react';
+import { List, ChevronDown, ChevronRight, CheckCircle2, Circle } from 'lucide-react';
 import { useTextSettings } from '@/hooks/useTextSettings';
 import { useProgress } from '@/hooks/useProgress';
-import TextControls from './TextControls';
+import ReadingHeader from './ReadingHeader';
 import MarkdownRenderer from './MarkdownRenderer';
 import ProblemBlock from './ProblemBlock';
 import ChapterPager from './ChapterPager';
@@ -50,8 +49,7 @@ export default function ChapterReader({ chapter, prevChapter, nextChapter }: Cha
 
   const totalProblems = allProblems.length;
   const solvedCount = allProblems.filter((p) => getProblemStatus(p.id) === 'solved').length;
-  const pct = totalProblems > 0 ? Math.round((solvedCount / totalProblems) * 100) : 0;
-
+  
   /* Scroll-spy: highlight the section currently in view */
   useEffect(() => {
     const observers: IntersectionObserver[] = [];
@@ -72,105 +70,17 @@ export default function ChapterReader({ chapter, prevChapter, nextChapter }: Cha
 
   return (
     <div className="reading-page min-h-screen">
-      {/* Sticky header — breadcrumb + progress + text controls */}
-      <div
-        className="sticky top-0 z-30"
-        style={{
-          background: 'var(--material-thin-light)',
-          backdropFilter: 'var(--material-blur)',
-          WebkitBackdropFilter: 'var(--material-blur)',
-          borderBottom: '0.5px solid rgba(0,0,0,0.06)',
-        }}
-      >
-        <div className="max-w-4xl mx-auto px-3 sm:px-6 h-12 flex items-center justify-between gap-2 sm:gap-4">
-          <div className="flex items-center gap-1.5 text-[11px] font-medium tracking-tight min-w-0 text-[#86868b] flex-1">
-            {/* Mobile-only back-to-dashboard chevron — desktop has the sidebar */}
-            <Link
-              href="/dashboard"
-              aria-label="Back to dashboard"
-              className="lg:hidden w-9 h-9 -ml-1.5 flex items-center justify-center rounded-full text-[#6e6e73] hover:text-[#1d1d1f] hover:bg-[#f2f2f5] transition-colors shrink-0"
-            >
-              <ChevronLeft size={18} />
-            </Link>
-            {/* Mobile: just the chapter — desktop: full breadcrumb */}
-            <span className="hidden sm:inline font-semibold truncate text-[#6e6e73]">
-              Quant Finance Interview Prep
-            </span>
-            <span className="hidden sm:inline">/</span>
-            <span className="font-semibold truncate text-[#1d1d1f]">
-              Ch {chapter.number}
-              <span className="hidden sm:inline">: {chapter.title}</span>
-              <span className="sm:hidden"> · {chapter.title}</span>
-            </span>
-          </div>
+      <ReadingHeader
+        number={chapter.number}
+        title={chapter.title}
+        meta={`Pages ${chapter.pageRange}`}
+        intro={chapter.overview.replace(/[*`_]/g, '')}
+        solved={solvedCount}
+        total={totalProblems}
+        sections={chapter.sections.map((sec) => ({ id: sec.id, title: sec.title }))}
+      />
 
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-            {totalProblems > 0 && (
-              <div className="flex items-center gap-1.5 sm:gap-2">
-                <div className="w-16 sm:w-28 h-[3px] rounded-full overflow-hidden" style={{ background: 'rgba(0,0,0,0.08)' }}>
-                  <div
-                    className="h-full rounded-full"
-                    style={{
-                      width: `${pct}%`,
-                      background: 'var(--eureka-accent)',
-                      transition: 'width 500ms var(--ease-standard)',
-                    }}
-                  />
-                </div>
-                <span className="text-[11px] font-semibold whitespace-nowrap tabular-nums tracking-tight" style={{ color: 'var(--eureka-accent)' }}>
-                  {solvedCount}/{totalProblems}
-                </span>
-              </div>
-            )}
-            <TextControls />
-          </div>
-        </div>
-      </div>
-
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
-        {/* Chapter title card */}
-        <div
-          className="reading-card p-4 sm:p-6 mb-5 sm:mb-6"
-          style={{ borderRadius: 20, border: '0.5px solid rgba(0,0,0,0.06)' }}
-        >
-          <p className="text-[10px] font-semibold uppercase tracking-[0.08em] mb-2" style={{ color: 'var(--eureka-accent)' }}>
-            Chapter {chapter.number} · Pages {chapter.pageRange}
-          </p>
-          <h1
-            className="font-semibold tracking-[-0.02em] leading-[1.1] text-[#1d1d1f] mb-3"
-            style={{ fontSize: 'clamp(22px, 5vw, 32px)' }}
-          >
-            {chapter.title}
-          </h1>
-          <p className="text-[14px] text-[#6e6e73] leading-relaxed max-w-2xl">{chapter.overview}</p>
-
-          {/* Section pills */}
-          <div className="flex flex-wrap gap-2 mt-5 pt-5" style={{ borderTop: '0.5px solid rgba(0,0,0,0.06)' }}>
-            {chapter.sections.map((sec) => (
-              <a
-                key={sec.id}
-                href={`#section-${sec.id}`}
-                className="px-2.5 py-1 rounded-full text-[11px] font-medium tracking-tight transition-colors duration-200"
-                style={{
-                  background: 'rgba(0,0,0,0.04)',
-                  color: '#424245',
-                  transitionTimingFunction: 'var(--ease-standard)',
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.background = 'var(--eureka-accent-tint)';
-                  e.currentTarget.style.color = 'var(--eureka-accent)';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.background = 'rgba(0,0,0,0.04)';
-                  e.currentTarget.style.color = '#424245';
-                }}
-              >
-                {sec.id} {sec.title}
-              </a>
-            ))}
-          </div>
-        </div>
-
+      <div className="eu-readbody">
         {/* Table of contents — mirrors ch 2 TableOfContents */}
         <div className="bg-white border border-[#e8e8ed] rounded-lg overflow-hidden mb-6">
           <button
@@ -254,7 +164,7 @@ export default function ChapterReader({ chapter, prevChapter, nextChapter }: Cha
               {/* Section header */}
               <div
                 className="flex items-center gap-3 mb-5 pb-3"
-                style={{ borderBottom: `1px solid var(--eureka-accent-tint-strong)` }}
+                style={{ borderBottom: `1px solid var(--eureka-accent-tint-strong)`, fontFamily: 'var(--eu-display)' }}
               >
                 <div className="flex flex-col min-w-0">
                   <span className="text-[10px] font-semibold uppercase tracking-[0.08em]" style={{ color: 'var(--eureka-accent)' }}>

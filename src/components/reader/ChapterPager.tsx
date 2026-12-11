@@ -31,7 +31,7 @@ interface ChapterPagerProps {
 export default function ChapterPager({
   prev,
   next,
-  libraryHref = '/dashboard',
+  libraryHref = '/read',
   flashcardsHref = '/flashcards',
   variant = 'between',
   endMessage,
@@ -77,7 +77,7 @@ export default function ChapterPager({
               transitionTimingFunction: 'var(--ease-standard)',
             }}
           >
-            <LayoutDashboard size={15} /> Back to dashboard
+            <LayoutDashboard size={15} /> All chapters
           </Link>
           {prev && (
             <Link

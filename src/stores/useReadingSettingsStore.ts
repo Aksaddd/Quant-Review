@@ -83,7 +83,7 @@ export type ReadingSettingsState = ReadingSettingsData & ReadingSettingsActions;
 
 export const DEFAULT_READING_SETTINGS: ReadingSettingsData = {
   fontSize: 17,
-  fontFamily: 'inter',
+  fontFamily: 'lora',
   lineHeight: 1.8,
   letterSpacing: 0.01,
   mathScale: 1.1,
@@ -131,7 +131,7 @@ export const useReadingSettingsStore = create<ReadingSettingsState>()(
     }),
     {
       name: 'qr:settings',
-      version: 5,
+      version: 6,
       // Merge with defaults so new fields (accent, focusMode, ...) backfill
       // for users restoring v1/v2 data.
       merge: (persisted, current) => ({
@@ -147,6 +147,10 @@ export const useReadingSettingsStore = create<ReadingSettingsState>()(
         // v5 — Eureka redesign: the old teal default becomes Eureka blue.
         if (version < 5 && (next.accent === undefined || next.accent === 'teal')) {
           next = { ...next, accent: 'blue' };
+        }
+        // v6 — Eureka course redesign: readings are set in the serif (New York).
+        if (version < 6 && (next.fontFamily === undefined || next.fontFamily === 'inter')) {
+          next = { ...next, fontFamily: 'lora' };
         }
         return next;
       },
