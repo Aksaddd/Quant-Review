@@ -106,12 +106,12 @@ export default async function CpHandbookChapterPage({
   return (
     <div className="max-w-3xl mx-auto px-6 py-10">
       {/* Breadcrumb */}
-      <nav className="flex items-center gap-2 text-[12px] text-[#626975] mb-6">
-        <Link href="/read/competitive-programmers-handbook" className="hover:text-[#21242c]">
+      <nav className="flex items-center gap-2 text-[12px] text-[#6e6e73] mb-6">
+        <Link href="/read/competitive-programmers-handbook" className="hover:text-[#1d1d1f]">
           Competitive Programmer&apos;s Handbook
         </Link>
         <ChevronRight size={12} />
-        <span className="text-[#9299a5]">
+        <span className="text-[#86868b]">
           Part {chapter.part.roman} · {chapter.part.title}
         </span>
       </nav>
@@ -119,7 +119,7 @@ export default async function CpHandbookChapterPage({
       {/* Title */}
       <header className="mb-8">
         <div className="flex items-center gap-3 mb-3">
-          <span className="text-[11px] font-bold text-[#9299a5] tabular-nums">
+          <span className="text-[11px] font-bold text-[#86868b] tabular-nums">
             CHAPTER {chapter.chapter}
           </span>
           <span className={clsx('text-[10px] font-semibold px-2 py-0.5 rounded-full', d.bg, d.fg)}>
@@ -129,13 +129,13 @@ export default async function CpHandbookChapterPage({
         <h1 className="text-[26px] font-semibold tracking-tight text-[#1d1d1f] leading-tight mb-4">
           {chapter.title}
         </h1>
-        <p className="text-[14px] text-[#626975] italic leading-relaxed">{chapter.summary}</p>
+        <p className="text-[14px] text-[#6e6e73] italic leading-relaxed">{chapter.summary}</p>
         {chapter.concept_tags.length > 0 && (
           <div className="mt-4 flex flex-wrap gap-1.5">
             {chapter.concept_tags.map((tag) => (
               <span
                 key={tag}
-                className="text-[10px] text-[#626975] bg-[#f0f1f3] px-2 py-0.5 rounded-full"
+                className="text-[10px] text-[#6e6e73] bg-[#f2f2f5] px-2 py-0.5 rounded-full"
               >
                 {tag}
               </span>
@@ -178,7 +178,7 @@ export default async function CpHandbookChapterPage({
             return (
               <figure
                 key={`f-${idx}`}
-                className="my-2 p-3 rounded-lg bg-[#fafafa] border border-[#e4e6ea] flex flex-col items-center"
+                className="my-2 p-3 rounded-lg bg-[#fafafa] border border-[#e8e8ed] flex flex-col items-center"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -188,7 +188,7 @@ export default async function CpHandbookChapterPage({
                   loading="lazy"
                 />
                 {seg.alt && !/^Figure from page/.test(seg.alt) && (
-                  <figcaption className="mt-2 text-[11px] text-[#626975] italic leading-snug text-center max-w-prose">
+                  <figcaption className="mt-2 text-[11px] text-[#6e6e73] italic leading-snug text-center max-w-prose">
                     {seg.alt}
                   </figcaption>
                 )}
@@ -200,7 +200,7 @@ export default async function CpHandbookChapterPage({
             const cls =
               seg.level === 2
                 ? 'text-[18px] font-semibold text-[#1d1d1f] tracking-tight mt-6 scroll-mt-16'
-                : 'text-[15px] font-semibold text-[#21242c] tracking-tight mt-4 scroll-mt-16';
+                : 'text-[15px] font-semibold text-[#1d1d1f] tracking-tight mt-4 scroll-mt-16';
             const subIdx = subheadIndexByTitle.get(seg.title);
             const id = subIdx !== undefined ? subsectionAnchorId(subIdx) : undefined;
             return (
@@ -215,15 +215,15 @@ export default async function CpHandbookChapterPage({
 
       {/* Footnotes */}
       {chapter.footnotes.length > 0 && (
-        <aside className="mt-12 p-5 rounded-xl bg-[#fafafa] border border-[#e4e6ea]">
-          <h2 className="flex items-center gap-2 text-[12px] font-semibold text-[#626975] mb-3 uppercase tracking-wider">
+        <aside className="mt-12 p-5 rounded-xl bg-[#fafafa] border border-[#e8e8ed]">
+          <h2 className="flex items-center gap-2 text-[12px] font-semibold text-[#6e6e73] mb-3 uppercase tracking-wider">
             <ListOrdered size={12} />
             Footnotes
           </h2>
           <ol className="space-y-2">
             {chapter.footnotes.map((fn) => (
-              <li key={fn.marker} className="flex gap-3 text-[13px] text-[#21242c] leading-relaxed">
-                <span className="text-[11px] font-bold text-[#9299a5] tabular-nums shrink-0">
+              <li key={fn.marker} className="flex gap-3 text-[13px] text-[#1d1d1f] leading-relaxed">
+                <span className="text-[11px] font-bold text-[#86868b] tabular-nums shrink-0">
                   [{fn.marker}]
                 </span>
                 <MarkdownRenderer content={fn.text} className="ecpp-bullet-prose" />
@@ -236,7 +236,7 @@ export default async function CpHandbookChapterPage({
       {/* Cross-references */}
       {chapter.cross_references.length > 0 && (
         <aside className="mt-8">
-          <h2 className="flex items-center gap-2 text-[12px] font-semibold text-[#626975] mb-3 uppercase tracking-wider">
+          <h2 className="flex items-center gap-2 text-[12px] font-semibold text-[#6e6e73] mb-3 uppercase tracking-wider">
             <LinkIcon size={12} />
             Related Chapters
           </h2>
@@ -248,7 +248,7 @@ export default async function CpHandbookChapterPage({
                 <Link
                   key={ref.to_chapter}
                   href={`/read/competitive-programmers-handbook/${ref.to_chapter}`}
-                  className="text-[12px] text-[#1865f2] hover:underline px-2.5 py-1 rounded-md bg-[#f0f4fb] hover:bg-[#e4edf8]"
+                  className="text-[12px] text-[#0071e3] hover:underline px-2.5 py-1 rounded-md bg-[#f0f4fb] hover:bg-[#e4edf8]"
                 >
                   Chapter {ref.to_chapter}: {target.title}
                 </Link>
@@ -259,15 +259,15 @@ export default async function CpHandbookChapterPage({
       )}
 
       {/* Prev / Next */}
-      <nav className="mt-12 pt-6 border-t border-[#e4e6ea] flex items-center justify-between">
+      <nav className="mt-12 pt-6 border-t border-[#e8e8ed] flex items-center justify-between">
         {prev ? (
           <Link
             href={`/read/competitive-programmers-handbook/${prev.chapter}`}
-            className="flex items-center gap-2 text-[13px] text-[#626975] hover:text-[#21242c] group"
+            className="flex items-center gap-2 text-[13px] text-[#6e6e73] hover:text-[#1d1d1f] group"
           >
             <ChevronLeft size={14} />
             <span>
-              <span className="block text-[10px] uppercase tracking-wider text-[#9299a5]">
+              <span className="block text-[10px] uppercase tracking-wider text-[#86868b]">
                 Previous
               </span>
               <span className="block">Chapter {prev.chapter}: {prev.title}</span>
@@ -279,10 +279,10 @@ export default async function CpHandbookChapterPage({
         {next ? (
           <Link
             href={`/read/competitive-programmers-handbook/${next.chapter}`}
-            className="flex items-center gap-2 text-[13px] text-[#626975] hover:text-[#21242c] text-right group"
+            className="flex items-center gap-2 text-[13px] text-[#6e6e73] hover:text-[#1d1d1f] text-right group"
           >
             <span>
-              <span className="block text-[10px] uppercase tracking-wider text-[#9299a5]">
+              <span className="block text-[10px] uppercase tracking-wider text-[#86868b]">
                 Next
               </span>
               <span className="block">Chapter {next.chapter}: {next.title}</span>

@@ -4,7 +4,7 @@ import { useEffect } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X } from 'lucide-react';
-import SidebarNav from './SidebarNav';
+import CourseTree from './CourseTree';
 
 interface MobileDrawerProps {
   open: boolean;
@@ -13,7 +13,7 @@ interface MobileDrawerProps {
 
 /**
  * Slide-in left drawer for mobile/tablet — hosts the full course tree
- * (the same SidebarNav used on desktop). Tap-outside closes; Escape
+ * (the full course tree, opened from Contents). Tap-outside closes; Escape
  * closes; body scroll is locked while open.
  */
 export default function MobileDrawer({ open, onClose }: MobileDrawerProps) {
@@ -43,7 +43,7 @@ export default function MobileDrawer({ open, onClose }: MobileDrawerProps) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-50 lg:hidden"
+            className="fixed inset-0 z-50"
             style={{ background: 'rgba(0,0,0,0.4)' }}
             onClick={onClose}
             aria-hidden
@@ -59,9 +59,9 @@ export default function MobileDrawer({ open, onClose }: MobileDrawerProps) {
             role="dialog"
             aria-modal="true"
             aria-label="Navigation menu"
-            className="fixed top-0 bottom-0 left-0 z-50 lg:hidden flex flex-col w-[86vw] max-w-[320px]"
+            className="fixed top-0 bottom-0 left-0 z-50 flex flex-col w-[86vw] max-w-[340px]"
             style={{
-              background: '#ffffff',
+              background: '#f5f5f7',
               borderRight: '0.5px solid rgba(0,0,0,0.06)',
               boxShadow: '8px 0 32px -12px rgba(0,0,0,0.25)',
               paddingTop: 'env(safe-area-inset-top, 0)',
@@ -73,26 +73,14 @@ export default function MobileDrawer({ open, onClose }: MobileDrawerProps) {
               className="px-4 py-3 flex items-center justify-between shrink-0"
               style={{ borderBottom: '0.5px solid rgba(0,0,0,0.06)' }}
             >
-              <Link href="/" onClick={onClose} className="flex items-center gap-2.5 group">
-                <div
-                  className="w-8 h-8 flex items-center justify-center"
-                  style={{
-                    borderRadius: 10,
-                    background: 'var(--eureka-accent)',
-                    boxShadow: '0 1px 2px rgba(0,0,0,0.08)',
-                  }}
-                >
-                  <span className="text-white font-semibold text-sm tracking-tight">Q</span>
-                </div>
-                <div>
-                  <p className="font-semibold text-[14px] text-[#1d1d1f] leading-tight tracking-tight">Quant Review</p>
-                  <p className="text-[10px] text-[#86868b]">Zhou&apos;s Guide</p>
-                </div>
+              <Link href="/dashboard" onClick={onClose} className="flex flex-col gap-1">
+                <span className="eu-wordmark" style={{ fontSize: 24 }}>Quant Review</span>
+                <span className="text-[12px] font-semibold text-[#86868b] tracking-tight">Contents</span>
               </Link>
               <button
                 onClick={onClose}
                 aria-label="Close menu"
-                className="w-11 h-11 -mr-2 flex items-center justify-center rounded-full text-[#626975] hover:text-[#21242c] hover:bg-[#f0f1f3] transition-colors"
+                className="w-11 h-11 -mr-2 flex items-center justify-center rounded-full text-[#6e6e73] hover:text-[#1d1d1f] hover:bg-[#f2f2f5] transition-colors"
               >
                 <X size={20} />
               </button>
@@ -100,7 +88,7 @@ export default function MobileDrawer({ open, onClose }: MobileDrawerProps) {
 
             {/* Nav body — same component as desktop */}
             <div className="flex-1 overflow-hidden">
-              <SidebarNav onNavigate={onClose} hideBrand />
+              <CourseTree onNavigate={onClose} hideBrand />
             </div>
           </motion.aside>
         </>

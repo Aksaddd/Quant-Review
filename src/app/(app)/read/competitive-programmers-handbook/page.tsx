@@ -1,5 +1,7 @@
 'use client';
 
+import BookHomeHead from '@/components/library/BookHomeHead';
+import { BOOK_BY_ID } from '@/data/library';
 import Link from 'next/link';
 import { BookOpen, ChevronRight } from 'lucide-react';
 import { clsx } from 'clsx';
@@ -17,40 +19,22 @@ const DIFFICULTY_STYLES: Record<string, { bg: string; fg: string; label: string 
 export default function CpHandbookIndexPage() {
   const total = cpHandbookChapters.length;
   return (
-    <div className="max-w-4xl mx-auto px-6 py-10">
-      <header className="mb-10">
-        <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-[#626975] mb-3">
-          <BookOpen size={13} />
-          <span>Antti Laaksonen · Draft July 3, 2018</span>
-        </div>
-        <h1 className="text-3xl font-semibold tracking-tight text-[#1d1d1f] mb-3">
-          Competitive Programmer&apos;s Handbook
-        </h1>
-        <p className="text-[15px] text-[#626975] leading-relaxed max-w-2xl">
-          A thorough introduction to competitive programming across 30 chapters,
-          grouped into three parts: basic techniques, graph algorithms, and
-          advanced topics. Each chapter weaves together prose, C++ code, and
-          worked examples.
-        </p>
-        <div className="mt-5 flex gap-2 text-[12px] text-[#626975]">
-          <span className="px-2.5 py-1 rounded-full bg-[#f0f1f3]">{total} chapters</span>
-          <span className="px-2.5 py-1 rounded-full bg-[#f0f1f3]">
-            {cpHandbookParts.length} parts
-          </span>
-        </div>
-      </header>
+    <div>
+      <BookHomeHead book={BOOK_BY_ID.cph} startHref="/read/competitive-programmers-handbook/1" startLabel="Chapter 1 · Introduction" />
+      <div className="eu-course slim"><div><h2>The book</h2><p className="sub">{BOOK_BY_ID.cph.blurb}</p></div></div>
+      <div className="max-w-4xl mx-auto px-6 py-12">
 
       <div className="space-y-12">
         {cpHandbookParts.map((part) => (
           <section key={part.number}>
             <div className="flex items-baseline gap-3 mb-5 pb-2 border-b-2 border-[#1d1d1f]">
-              <span className="text-[11px] font-bold text-[#1865f2] tabular-nums">
+              <span className="text-[11px] font-bold text-[#0071e3] tabular-nums">
                 PART {part.roman}
               </span>
               <h2 className="text-[20px] font-semibold text-[#1d1d1f] tracking-tight">
                 {part.title}
               </h2>
-              <span className="ml-auto text-[11px] text-[#9299a5] tabular-nums">
+              <span className="ml-auto text-[11px] text-[#86868b] tabular-nums">
                 {part.chapters.length} chapters
               </span>
             </div>
@@ -61,12 +45,12 @@ export default function CpHandbookIndexPage() {
                   <li key={ch.chapter}>
                     <Link
                       href={`/read/competitive-programmers-handbook/${ch.chapter}`}
-                      className="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-[#f0f1f3] transition-colors group"
+                      className="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-[#f2f2f5] transition-colors group"
                     >
-                      <span className="w-10 text-[11px] font-bold text-[#9299a5] tabular-nums shrink-0">
+                      <span className="w-10 text-[11px] font-bold text-[#86868b] tabular-nums shrink-0">
                         Ch {ch.chapter}
                       </span>
-                      <span className="flex-1 text-[14px] text-[#21242c] group-hover:text-black leading-snug">
+                      <span className="flex-1 text-[14px] text-[#1d1d1f] group-hover:text-black leading-snug">
                         {ch.title}
                       </span>
                       <span
@@ -80,7 +64,7 @@ export default function CpHandbookIndexPage() {
                       </span>
                       <ChevronRight
                         size={14}
-                        className="text-[#9299a5] group-hover:text-[#626975] shrink-0"
+                        className="text-[#86868b] group-hover:text-[#6e6e73] shrink-0"
                       />
                     </Link>
                   </li>
@@ -89,6 +73,7 @@ export default function CpHandbookIndexPage() {
             </ul>
           </section>
         ))}
+      </div>
       </div>
     </div>
   );

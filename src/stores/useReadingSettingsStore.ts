@@ -34,7 +34,7 @@ export const MATH_SCALE_RANGE     = { min: 0.9,   max: 1.4,  step: 0.05 };
 
 export const ACCENT_HUES: Record<AccentKey, { hue: string; label: string }> = {
   teal:     { hue: '#0D9488', label: 'Focus Teal' },
-  blue:     { hue: '#0A84FF', label: 'System Blue' },
+  blue:     { hue: '#0071e3', label: 'Eureka Blue' },
   indigo:   { hue: '#5E5CE6', label: 'Indigo' },
   purple:   { hue: '#BF5AF2', label: 'Purple' },
   pink:     { hue: '#FF375F', label: 'Pink' },
@@ -89,7 +89,7 @@ export const DEFAULT_READING_SETTINGS: ReadingSettingsData = {
   mathScale: 1.1,
   theme: 'light',
   textContrast: 'normal',
-  accent: 'teal',
+  accent: 'blue',
   focusMode: false,
   chromeAutoHide: false,
   hapticsEnabled: true,
@@ -131,7 +131,7 @@ export const useReadingSettingsStore = create<ReadingSettingsState>()(
     }),
     {
       name: 'qr:settings',
-      version: 4,
+      version: 5,
       // Merge with defaults so new fields (accent, focusMode, ...) backfill
       // for users restoring v1/v2 data.
       merge: (persisted, current) => ({
@@ -142,10 +142,13 @@ export const useReadingSettingsStore = create<ReadingSettingsState>()(
       // to vanish after 2.5s of inactivity on every page.
       migrate: (persisted, version) => {
         const state = (persisted ?? {}) as Partial<ReadingSettingsData>;
-        if (version < 4) {
-          return { ...state, chromeAutoHide: false };
+        let next: Partial<ReadingSettingsData> = state;
+        if (version < 4) next = { ...next, chromeAutoHide: false };
+        // v5 — Eureka redesign: the old teal default becomes Eureka blue.
+        if (version < 5 && (next.accent === undefined || next.accent === 'teal')) {
+          next = { ...next, accent: 'blue' };
         }
-        return state;
+        return next;
       },
     }
   )

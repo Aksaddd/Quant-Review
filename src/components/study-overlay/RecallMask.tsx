@@ -67,21 +67,21 @@ export default function RecallMask({ id, prompt, kind, children }: RecallMaskPro
         <button
           type="button"
           onClick={handleReveal}
-          className="w-full text-left rounded-lg border border-dashed border-[#c8ccd4] bg-[#f7f8fa] hover:bg-[#eef0f4] transition-colors px-5 py-4 group"
+          className="w-full text-left rounded-lg border border-dashed border-[#d2d2d7] bg-[#f5f5f7] hover:bg-[#eef0f4] transition-colors px-5 py-4 group"
           style={{ transitionTimingFunction: 'var(--ease-standard)' }}
         >
           <div className="flex items-start gap-3">
-            <div className="mt-0.5 w-8 h-8 rounded-full bg-white border border-[#e4e6ea] flex items-center justify-center shrink-0">
-              <Eye size={14} className="text-[#626975]" />
+            <div className="mt-0.5 w-8 h-8 rounded-full bg-white border border-[#e8e8ed] flex items-center justify-center shrink-0">
+              <Eye size={14} className="text-[#6e6e73]" />
             </div>
             <div className="flex-1 min-w-0">
               {kind && (
-                <p className="text-[10px] font-semibold uppercase tracking-wider text-[#9299a5] mb-1">
+                <p className="text-[10px] font-semibold uppercase tracking-wider text-[#86868b] mb-1">
                   {kind} · recall first
                 </p>
               )}
-              <p className="text-[13px] text-[#21242c] leading-relaxed">{prompt}</p>
-              <p className="text-[11px] text-[#9299a5] mt-2 group-hover:text-[#626975]">
+              <p className="text-[13px] text-[#1d1d1f] leading-relaxed">{prompt}</p>
+              <p className="text-[11px] text-[#86868b] mt-2 group-hover:text-[#6e6e73]">
                 Think it through, then click to reveal.
               </p>
             </div>
@@ -94,13 +94,13 @@ export default function RecallMask({ id, prompt, kind, children }: RecallMaskPro
           {children}
           {!rated && (
             <div className="mt-3 flex items-center gap-2 flex-wrap">
-              <span className="text-[11px] text-[#9299a5] uppercase tracking-wider font-semibold">
+              <span className="text-[11px] text-[#86868b] uppercase tracking-wider font-semibold">
                 How was that recall?
               </span>
               <button
                 type="button"
                 onClick={() => handleRate('blank')}
-                className="flex items-center gap-1.5 text-[12px] font-medium px-2.5 py-1 rounded-md border border-[#e4e6ea] text-[#a21f1f] bg-white hover:bg-[#fde8e6] transition-colors"
+                className="flex items-center gap-1.5 text-[12px] font-medium px-2.5 py-1 rounded-md border border-[#e8e8ed] text-[#a21f1f] bg-white hover:bg-[#fde8e6] transition-colors"
               >
                 <Minus size={12} />
                 Blank
@@ -108,7 +108,7 @@ export default function RecallMask({ id, prompt, kind, children }: RecallMaskPro
               <button
                 type="button"
                 onClick={() => handleRate('partial')}
-                className="flex items-center gap-1.5 text-[12px] font-medium px-2.5 py-1 rounded-md border border-[#e4e6ea] text-[#8a5a00] bg-white hover:bg-[#fff4de] transition-colors"
+                className="flex items-center gap-1.5 text-[12px] font-medium px-2.5 py-1 rounded-md border border-[#e8e8ed] text-[#8a5a00] bg-white hover:bg-[#fff4de] transition-colors"
               >
                 <CircleDashed size={12} />
                 Partial
@@ -124,7 +124,7 @@ export default function RecallMask({ id, prompt, kind, children }: RecallMaskPro
             </div>
           )}
           {rated && (
-            <p className="mt-3 text-[11px] text-[#9299a5] italic">
+            <p className="mt-3 text-[11px] text-[#86868b] italic">
               Recall logged ({rated}). +{XP_BY_OUTCOME[rated]} XP.
             </p>
           )}

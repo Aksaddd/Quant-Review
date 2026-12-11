@@ -44,12 +44,12 @@ export default function ScratchpadGate({ onSubmit, submitted }: ScratchpadGatePr
           </div>
           <button
             onClick={() => setExpanded(false)}
-            className="text-xs text-[#9299a5] hover:text-[#626975] transition-colors"
+            className="text-xs text-[#86868b] hover:text-[#6e6e73] transition-colors"
           >
             Collapse
           </button>
         </div>
-        <p className="text-sm text-[#21242c] whitespace-pre-wrap leading-relaxed">
+        <p className="text-sm text-[#1d1d1f] whitespace-pre-wrap leading-relaxed">
           {text || '(Quick submission)'}
         </p>
       </div>
@@ -61,15 +61,15 @@ export default function ScratchpadGate({ onSubmit, submitted }: ScratchpadGatePr
       <motion.div
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
-        className="rounded-lg border-2 border-dashed border-[#1865f2]/30 bg-[#f4f7fe] p-4"
+        className="rounded-lg border-2 border-dashed border-[#0071e3]/30 bg-[#f4f7fe] p-4"
       >
         <div className="flex items-center gap-2 mb-3">
-          <PenLine size={14} className="text-[#1865f2]" />
-          <span className="text-xs font-bold text-[#1865f2] uppercase tracking-wider">
+          <PenLine size={14} className="text-[#0071e3]" />
+          <span className="text-xs font-bold text-[#0071e3] uppercase tracking-wider">
             Your approach first
           </span>
         </div>
-        <p className="text-xs text-[#626975] mb-3 leading-relaxed">
+        <p className="text-xs text-[#6e6e73] mb-3 leading-relaxed">
           Describe your approach before seeing the solution. Even rough notes help —
           struggling to generate an answer strengthens long-term retention.
         </p>
@@ -78,18 +78,18 @@ export default function ScratchpadGate({ onSubmit, submitted }: ScratchpadGatePr
           onChange={(e) => setText(e.target.value)}
           placeholder="How would you solve this? What technique comes to mind?"
           rows={3}
-          className="w-full text-sm border border-[#c8ccd4] rounded-lg px-3 py-2.5 outline-none focus:border-[#1865f2] focus:ring-1 focus:ring-[#1865f2]/20 bg-white resize-none placeholder:text-[#9299a5]"
+          className="w-full text-sm border border-[#d2d2d7] rounded-lg px-3 py-2.5 outline-none focus:border-[#0071e3] focus:ring-1 focus:ring-[#0071e3]/20 bg-white resize-none placeholder:text-[#86868b]"
         />
         <div className="flex items-center justify-between mt-3">
           <button
             onClick={() => onSubmit('')}
-            className="text-xs text-[#9299a5] hover:text-[#626975] transition-colors"
+            className="text-xs text-[#86868b] hover:text-[#6e6e73] transition-colors"
           >
             Skip
           </button>
           <button
             onClick={() => onSubmit(text)}
-            className="flex items-center gap-2 px-4 py-2 rounded-lg bg-[#1865f2] text-white text-sm font-semibold hover:bg-[#1254cc] transition-colors"
+            className="flex items-center gap-2 px-4 py-2 rounded-lg bg-[#0071e3] text-white text-sm font-semibold hover:bg-[#1254cc] transition-colors"
           >
             <PenLine size={13} />
             Submit &amp; reveal hints

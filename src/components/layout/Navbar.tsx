@@ -54,7 +54,7 @@ export default function Navbar() {
             <Link
               key={href}
               href={href}
-              className="px-3 py-1.5 rounded-md text-sm text-[#626975] hover:text-[#21242c] hover:bg-[#f0f1f3] transition-colors font-medium"
+              className="px-3 py-1.5 rounded-md text-sm text-[#6e6e73] hover:text-[#1d1d1f] hover:bg-[#f2f2f5] transition-colors font-medium"
             >
               {label}
             </Link>
@@ -74,7 +74,7 @@ export default function Navbar() {
             <Button size="sm">Start</Button>
           </Link>
           <button
-            className="md:hidden w-11 h-11 flex items-center justify-center rounded-md text-[#626975] hover:text-[#21242c] hover:bg-[#f0f1f3] transition-colors"
+            className="md:hidden w-11 h-11 flex items-center justify-center rounded-md text-[#6e6e73] hover:text-[#1d1d1f] hover:bg-[#f2f2f5] transition-colors"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Toggle menu"
             aria-expanded={mobileOpen}
@@ -100,13 +100,13 @@ export default function Navbar() {
               key={href}
               href={href}
               onClick={() => setMobileOpen(false)}
-              className="flex items-center justify-between px-3 py-3 min-h-[44px] rounded-lg text-[#626975] hover:text-[#21242c] hover:bg-[#f0f1f3] transition-colors text-sm font-medium"
+              className="flex items-center justify-between px-3 py-3 min-h-[44px] rounded-lg text-[#6e6e73] hover:text-[#1d1d1f] hover:bg-[#f2f2f5] transition-colors text-sm font-medium"
             >
               {label}
               <ChevronRight size={14} />
             </Link>
           ))}
-          <div className="flex gap-2 mt-3 pt-3 border-t border-[#e4e6ea]">
+          <div className="flex gap-2 mt-3 pt-3 border-t border-[#e8e8ed]">
             <Link href="/login" className="flex-1" onClick={() => setMobileOpen(false)}>
               <Button variant="secondary" size="sm" fullWidth>Sign in</Button>
             </Link>
@@ -163,24 +163,15 @@ export function AppTopBar({ title, onOpenMenu }: AppTopBarProps) {
           <button
             onClick={onOpenMenu}
             aria-label="Open navigation menu"
-            className="w-11 h-11 flex items-center justify-center rounded-full text-[#626975] hover:text-[#21242c] hover:bg-[#f0f1f3] transition-colors shrink-0"
+            className="w-11 h-11 flex items-center justify-center rounded-full text-[#6e6e73] hover:text-[#1d1d1f] hover:bg-[#f2f2f5] transition-colors shrink-0"
           >
             <Menu size={20} />
           </button>
         )}
-        <Link href="/" className="flex items-center gap-2 shrink-0 min-w-0">
-          <div
-            className="w-7 h-7 flex items-center justify-center shrink-0"
-            style={{
-              borderRadius: 8,
-              background: 'var(--eureka-accent)',
-              boxShadow: '0 1px 2px rgba(0,0,0,0.08)',
-            }}
-          >
-            <span className="text-white font-semibold text-xs tracking-tight">Q</span>
-          </div>
+        <Link href="/dashboard" className="shrink-0 min-w-0 px-1" aria-label="Your library">
+          <span className="eu-wordmark" style={{ fontSize: 22 }}>Quant Review</span>
         </Link>
-        {crumb && (
+        {crumb && crumb !== 'Dashboard' && (
           <span
             className="text-sm font-semibold text-[#1d1d1f] tracking-tight truncate"
             title={crumb}

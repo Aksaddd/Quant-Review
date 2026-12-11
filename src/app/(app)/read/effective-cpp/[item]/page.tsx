@@ -94,12 +94,12 @@ export default async function EffectiveCppItemPage({
   return (
     <div className="max-w-3xl mx-auto px-6 py-10">
       {/* Breadcrumb */}
-      <nav className="flex items-center gap-2 text-[12px] text-[#626975] mb-6">
-        <Link href="/read/effective-cpp" className="hover:text-[#21242c]">
+      <nav className="flex items-center gap-2 text-[12px] text-[#6e6e73] mb-6">
+        <Link href="/read/effective-cpp" className="hover:text-[#1d1d1f]">
           Effective C++
         </Link>
         <ChevronRight size={12} />
-        <span className="text-[#9299a5]">
+        <span className="text-[#86868b]">
           Chapter {item.chapter.number} · {item.chapter.title}
         </span>
       </nav>
@@ -107,7 +107,7 @@ export default async function EffectiveCppItemPage({
       {/* Title */}
       <header className="mb-8">
         <div className="flex items-center gap-3 mb-3">
-          <span className="text-[11px] font-bold text-[#9299a5] tabular-nums">
+          <span className="text-[11px] font-bold text-[#86868b] tabular-nums">
             ITEM {item.item}
           </span>
           <span className={clsx('text-[10px] font-semibold px-2 py-0.5 rounded-full', d.bg, d.fg)}>
@@ -117,13 +117,13 @@ export default async function EffectiveCppItemPage({
         <h1 className="text-[26px] font-semibold tracking-tight text-[#1d1d1f] leading-tight mb-4">
           {item.title.replace(/\.$/, '')}
         </h1>
-        <p className="text-[14px] text-[#626975] italic leading-relaxed">{item.summary}</p>
+        <p className="text-[14px] text-[#6e6e73] italic leading-relaxed">{item.summary}</p>
         {item.concept_tags.length > 0 && (
           <div className="mt-4 flex flex-wrap gap-1.5">
             {item.concept_tags.map((tag) => (
               <span
                 key={tag}
-                className="text-[10px] text-[#626975] bg-[#f0f1f3] px-2 py-0.5 rounded-full"
+                className="text-[10px] text-[#6e6e73] bg-[#f2f2f5] px-2 py-0.5 rounded-full"
               >
                 {tag}
               </span>
@@ -172,8 +172,8 @@ export default async function EffectiveCppItemPage({
           </h2>
           <ul className="space-y-2.5">
             {item.things_to_remember.map((bullet, i) => (
-              <li key={i} className="flex gap-3 text-[14px] text-[#21242c] leading-relaxed">
-                <span className="w-5 h-5 rounded-full bg-[#1865f2] text-white text-[11px] font-semibold flex items-center justify-center shrink-0 mt-0.5">
+              <li key={i} className="flex gap-3 text-[14px] text-[#1d1d1f] leading-relaxed">
+                <span className="w-5 h-5 rounded-full bg-[#0071e3] text-white text-[11px] font-semibold flex items-center justify-center shrink-0 mt-0.5">
                   {i + 1}
                 </span>
                 <div className="flex-1 min-w-0">
@@ -194,7 +194,7 @@ export default async function EffectiveCppItemPage({
       {/* Cross-references */}
       {item.cross_references.length > 0 && (
         <aside className="mt-8">
-          <h2 className="flex items-center gap-2 text-[12px] font-semibold text-[#626975] mb-3 uppercase tracking-wider">
+          <h2 className="flex items-center gap-2 text-[12px] font-semibold text-[#6e6e73] mb-3 uppercase tracking-wider">
             <LinkIcon size={12} />
             Related Items
           </h2>
@@ -206,7 +206,7 @@ export default async function EffectiveCppItemPage({
                 <Link
                   key={ref.to_item}
                   href={`/read/effective-cpp/${ref.to_item}`}
-                  className="text-[12px] text-[#1865f2] hover:underline px-2.5 py-1 rounded-md bg-[#f0f4fb] hover:bg-[#e4edf8]"
+                  className="text-[12px] text-[#0071e3] hover:underline px-2.5 py-1 rounded-md bg-[#f0f4fb] hover:bg-[#e4edf8]"
                 >
                   Item {ref.to_item}: {target.title.replace(/\.$/, '')}
                 </Link>
@@ -217,15 +217,15 @@ export default async function EffectiveCppItemPage({
       )}
 
       {/* Prev / Next */}
-      <nav className="mt-12 pt-6 border-t border-[#e4e6ea] flex items-center justify-between">
+      <nav className="mt-12 pt-6 border-t border-[#e8e8ed] flex items-center justify-between">
         {prev ? (
           <Link
             href={`/read/effective-cpp/${prev.item}`}
-            className="flex items-center gap-2 text-[13px] text-[#626975] hover:text-[#21242c] group"
+            className="flex items-center gap-2 text-[13px] text-[#6e6e73] hover:text-[#1d1d1f] group"
           >
             <ChevronLeft size={14} />
             <span>
-              <span className="block text-[10px] uppercase tracking-wider text-[#9299a5]">
+              <span className="block text-[10px] uppercase tracking-wider text-[#86868b]">
                 Previous
               </span>
               <span className="block">Item {prev.item}: {prev.title.replace(/\.$/, '')}</span>
@@ -237,10 +237,10 @@ export default async function EffectiveCppItemPage({
         {next ? (
           <Link
             href={`/read/effective-cpp/${next.item}`}
-            className="flex items-center gap-2 text-[13px] text-[#626975] hover:text-[#21242c] text-right group"
+            className="flex items-center gap-2 text-[13px] text-[#6e6e73] hover:text-[#1d1d1f] text-right group"
           >
             <span>
-              <span className="block text-[10px] uppercase tracking-wider text-[#9299a5]">
+              <span className="block text-[10px] uppercase tracking-wider text-[#86868b]">
                 Next
               </span>
               <span className="block">Item {next.item}: {next.title.replace(/\.$/, '')}</span>

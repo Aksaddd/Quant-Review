@@ -231,12 +231,12 @@ export default function FlashcardsPage() {
       .filter(Boolean) as { id: string; title: string; entries: { card: Flashcard; globalIdx: number }[] }[];
 
     return (
-      <div className="min-h-screen bg-[#f7f8fa] flex flex-col">
+      <div className="min-h-screen bg-[#f5f5f7] flex flex-col">
         {/* Top bar */}
-        <div className="bg-white border-b border-[#e4e6ea] px-3 sm:px-6 py-2.5 sm:py-3 flex items-center gap-2 sm:gap-4">
+        <div className="bg-white border-b border-[#e8e8ed] px-3 sm:px-6 py-2.5 sm:py-3 flex items-center gap-2 sm:gap-4">
           <button
             onClick={() => setSessionCards(null)}
-            className="flex items-center gap-1 sm:gap-1.5 px-2 py-2 min-h-[40px] text-sm text-[#626975] hover:text-[#21242c] transition-colors shrink-0"
+            className="flex items-center gap-1 sm:gap-1.5 px-2 py-2 min-h-[40px] text-sm text-[#6e6e73] hover:text-[#1d1d1f] transition-colors shrink-0"
             aria-label="Back to deck"
           >
             <ChevronLeft size={18} />
@@ -245,7 +245,7 @@ export default function FlashcardsPage() {
           {sessionMode === 'browse' && (
             <button
               onClick={() => setSpineOpen((v) => !v)}
-              className="flex items-center gap-1.5 px-2 py-2 min-h-[40px] text-sm text-[#626975] hover:text-[#21242c] transition-colors shrink-0"
+              className="flex items-center gap-1.5 px-2 py-2 min-h-[40px] text-sm text-[#6e6e73] hover:text-[#1d1d1f] transition-colors shrink-0"
               title={spineOpen ? 'Hide card list' : 'Show card list'}
               aria-label={spineOpen ? 'Hide card list' : 'Show card list'}
             >
@@ -255,7 +255,7 @@ export default function FlashcardsPage() {
           <div className="flex-1 min-w-0">
             <DeckProgress current={sessionIndex + 1} total={sessionCards.length} reviewed={sessionReviewed} />
           </div>
-          <span className="text-xs text-[#9299a5] font-medium whitespace-nowrap tabular-nums">
+          <span className="text-xs text-[#86868b] font-medium whitespace-nowrap tabular-nums">
             {sessionIndex + 1}/{sessionCards.length}
           </span>
         </div>
@@ -263,10 +263,10 @@ export default function FlashcardsPage() {
         <div className="flex-1 flex overflow-hidden">
           {/* ── Spine sidebar ──────────────────────────────────────────── */}
           {sessionMode === 'browse' && spineOpen && (
-            <div data-spine className="w-64 shrink-0 bg-white border-r border-[#e4e6ea] overflow-y-auto hidden sm:block">
-              <div className="p-3 border-b border-[#e4e6ea] flex items-center justify-between">
-                <span className="text-[10px] font-bold text-[#9299a5] uppercase tracking-wider">Card list</span>
-                <button onClick={() => setSpineOpen(false)} className="text-[#9299a5] hover:text-[#626975] transition-colors">
+            <div data-spine className="w-64 shrink-0 bg-white border-r border-[#e8e8ed] overflow-y-auto hidden sm:block">
+              <div className="p-3 border-b border-[#e8e8ed] flex items-center justify-between">
+                <span className="text-[10px] font-bold text-[#86868b] uppercase tracking-wider">Card list</span>
+                <button onClick={() => setSpineOpen(false)} className="text-[#86868b] hover:text-[#6e6e73] transition-colors">
                   <X size={13} />
                 </button>
               </div>
@@ -274,7 +274,7 @@ export default function FlashcardsPage() {
                 <div key={sec.id}>
                   <div className="px-3 pt-3 pb-1 flex items-center gap-1.5">
                     <span className="text-[9px] font-bold text-[var(--ka-blue)] uppercase tracking-wider">{sec.id}</span>
-                    <span className="text-[9px] font-semibold text-[#626975] truncate">{sec.title}</span>
+                    <span className="text-[9px] font-semibold text-[#6e6e73] truncate">{sec.title}</span>
                   </div>
                   {sec.entries.map(({ card: sc, globalIdx }) => {
                     const isCurrent = globalIdx === sessionIndex;
@@ -298,17 +298,17 @@ export default function FlashcardsPage() {
                         onClick={() => navigateTo(globalIdx)}
                         className={`w-full text-left px-3 py-1.5 flex items-center gap-2 transition-colors ${
                           isCurrent
-                            ? 'bg-[var(--ka-blue-light,#e8f0fe)] border-l-2 border-[var(--ka-blue)]'
-                            : 'hover:bg-[#f7f8fa] border-l-2 border-transparent'
+                            ? 'bg-[var(--ka-blue-light,#e8f2fd)] border-l-2 border-[var(--ka-blue)]'
+                            : 'hover:bg-[#f5f5f7] border-l-2 border-transparent'
                         }`}
                       >
                         <span
                           className="w-1.5 h-1.5 rounded-full shrink-0"
                           style={{
-                            backgroundColor: scDue ? '#1865f2' : scState === 'new' ? '#f5a623' : '#e4e6ea',
+                            backgroundColor: scDue ? '#0071e3' : scState === 'new' ? '#f5a623' : '#e8e8ed',
                           }}
                         />
-                        <span className={`text-[11px] truncate ${isCurrent ? 'font-bold text-[#21242c]' : 'text-[#626975]'}`}>
+                        <span className={`text-[11px] truncate ${isCurrent ? 'font-bold text-[#1d1d1f]' : 'text-[#6e6e73]'}`}>
                           {cardTitle(sc)}
                         </span>
                       </button>
@@ -329,23 +329,23 @@ export default function FlashcardsPage() {
                 const href = sourceHrefForCard(card);
                 const label = (
                   <>
-                    <BookOpen size={12} className="text-[#9299a5]" />
-                    <span className="text-[11px] font-bold text-[#626975]">{card.section}</span>
+                    <BookOpen size={12} className="text-[#86868b]" />
+                    <span className="text-[11px] font-bold text-[#6e6e73]">{card.section}</span>
                     {secTitle && (
                       <>
-                        <span className="text-[#c8ccd4]">·</span>
-                        <span className="text-[11px] font-semibold text-[#21242c]">{secTitle}</span>
+                        <span className="text-[#d2d2d7]">·</span>
+                        <span className="text-[11px] font-semibold text-[#1d1d1f]">{secTitle}</span>
                       </>
                     )}
                   </>
                 );
                 const cls =
-                  'flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-[#e4e6ea]';
+                  'flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-[#e8e8ed]';
                 return href ? (
                   <Link
                     href={href}
                     title="Open source chapter"
-                    className={`${cls} hover:bg-[#f0f1f3] hover:border-[#c8ccd4] transition-colors`}
+                    className={`${cls} hover:bg-[#f2f2f5] hover:border-[#d2d2d7] transition-colors`}
                   >
                     {label}
                   </Link>
@@ -359,7 +359,7 @@ export default function FlashcardsPage() {
                   <Star size={9} /> NEW
                 </span>
               ) : (
-                <span className="flex items-center gap-1 text-[10px] font-bold px-2 py-1 rounded-full bg-[#e8f0fe] text-[#1865f2] border border-[#a8c4f8]">
+                <span className="flex items-center gap-1 text-[10px] font-bold px-2 py-1 rounded-full bg-[#e8f2fd] text-[#0071e3] border border-[#a8c4f8]">
                   <CalendarClock size={9} /> REVIEW
                 </span>
               )}
@@ -377,13 +377,13 @@ export default function FlashcardsPage() {
             </div>
 
             {/* Question */}
-            <div className="w-full bg-white border border-[#e4e6ea] rounded-lg shadow-sm p-6 mb-4">
+            <div className="w-full bg-white border border-[#e8e8ed] rounded-lg shadow-sm p-6 mb-4">
               {problem && (
-                <h2 className="text-lg font-bold text-[#21242c] mb-4 pb-3 border-b border-[#e4e6ea]">
+                <h2 className="text-lg font-bold text-[#1d1d1f] mb-4 pb-3 border-b border-[#e8e8ed]">
                   {problem.title}
                 </h2>
               )}
-              <div className="prose-reading text-[#21242c]">
+              <div className="prose-reading text-[#1d1d1f]">
                 <MarkdownRenderer content={front} />
               </div>
             </div>
@@ -399,26 +399,26 @@ export default function FlashcardsPage() {
 
             {showAnswer && (sessionMode === 'review' ? !lastGrade : true) && (
               <div className="w-full animate-fade-up space-y-4">
-                <div className="w-full bg-white border border-[#e4e6ea] rounded-lg shadow-sm p-6">
-                  <div className="flex items-center justify-between mb-4 pb-3 border-b border-[#e4e6ea]">
-                    <p className="text-xs font-bold text-[#626975] uppercase tracking-wider">
+                <div className="w-full bg-white border border-[#e8e8ed] rounded-lg shadow-sm p-6">
+                  <div className="flex items-center justify-between mb-4 pb-3 border-b border-[#e8e8ed]">
+                    <p className="text-xs font-bold text-[#6e6e73] uppercase tracking-wider">
                       Answer
                     </p>
                     {sessionMode === 'browse' && (
                       <button
                         onClick={() => setShowAnswer(false)}
-                        className="text-xs text-[#9299a5] hover:text-[#626975] transition-colors"
+                        className="text-xs text-[#86868b] hover:text-[#6e6e73] transition-colors"
                       >
                         Hide answer
                       </button>
                     )}
                   </div>
-                  <div className="prose-reading text-[#21242c]">
+                  <div className="prose-reading text-[#1d1d1f]">
                     <MarkdownRenderer content={back} />
                   </div>
                 </div>
                 {!lastGrade && (
-                  <div className="bg-white border border-[#e4e6ea] rounded-lg p-5">
+                  <div className="bg-white border border-[#e8e8ed] rounded-lg p-5">
                     <RatingButtons onRate={handleRate} disabled={ratingDisabled} />
                   </div>
                 )}
@@ -443,7 +443,7 @@ export default function FlashcardsPage() {
                       <RotateCcw size={28} className="text-[#f5a623] shrink-0" />
                       <div>
                         <p className="font-bold text-[#7a4e00] text-sm">Keep practicing!</p>
-                        <p className="text-xs text-[#9299a5]">Card will come back soon.</p>
+                        <p className="text-xs text-[#86868b]">Card will come back soon.</p>
                       </div>
                     </>
                   )}
@@ -465,24 +465,24 @@ export default function FlashcardsPage() {
                   <button
                     onClick={() => navigateTo(sessionIndex - 1)}
                     disabled={sessionIndex === 0}
-                    className="flex items-center gap-1.5 px-5 py-2.5 rounded-lg border border-[#e4e6ea] text-sm font-semibold text-[#626975] hover:border-[#c8ccd4] hover:bg-white disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                    className="flex items-center gap-1.5 px-5 py-2.5 rounded-lg border border-[#e8e8ed] text-sm font-semibold text-[#6e6e73] hover:border-[#d2d2d7] hover:bg-white disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
                   >
                     <ChevronLeft size={15} /> Previous
                   </button>
 
-                  <span className="text-xs text-[#9299a5] font-medium">
+                  <span className="text-xs text-[#86868b] font-medium">
                     {sessionIndex + 1} of {sessionCards.length}
                   </span>
 
                   <button
                     onClick={() => navigateTo(sessionIndex + 1)}
                     disabled={sessionIndex === sessionCards.length - 1}
-                    className="flex items-center gap-1.5 px-5 py-2.5 rounded-lg border border-[#e4e6ea] text-sm font-semibold text-[#626975] hover:border-[#c8ccd4] hover:bg-white disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                    className="flex items-center gap-1.5 px-5 py-2.5 rounded-lg border border-[#e8e8ed] text-sm font-semibold text-[#6e6e73] hover:border-[#d2d2d7] hover:bg-white disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
                   >
                     Next <ChevronRight size={15} />
                   </button>
                 </div>
-                <p className="text-[10px] text-[#c8ccd4] text-center">
+                <p className="text-[10px] text-[#d2d2d7] text-center">
                   ← → to navigate · Space to flip
                 </p>
               </div>
@@ -496,29 +496,29 @@ export default function FlashcardsPage() {
   // ── Session complete ─────────────────────────────────────────────────────
   if (sessionComplete) {
     return (
-      <div className="min-h-screen bg-[#f7f8fa] flex items-center justify-center px-4">
-        <div className="bg-white border border-[#e4e6ea] rounded-lg shadow-sm p-8 max-w-md w-full text-center">
+      <div className="min-h-screen bg-[#f5f5f7] flex items-center justify-center px-4">
+        <div className="bg-white border border-[#e8e8ed] rounded-lg shadow-sm p-8 max-w-md w-full text-center">
           <div className="w-16 h-16 rounded-full bg-[#e6f4ea] border border-[#a8d5b5] flex items-center justify-center mx-auto mb-4">
             <CheckCircle2 size={32} className="text-[#1fab54] animate-check-pop" />
           </div>
-          <h2 className="text-xl font-extrabold text-[#21242c] mb-1">Session complete! +{XP_REWARDS.sessionComplete} XP</h2>
-          <div className="flex items-center justify-center gap-6 my-4 py-4 border-y border-[#e4e6ea]">
+          <h2 className="text-xl font-extrabold text-[#1d1d1f] mb-1">Session complete! +{XP_REWARDS.sessionComplete} XP</h2>
+          <div className="flex items-center justify-center gap-6 my-4 py-4 border-y border-[#e8e8ed]">
             <div className="text-center">
-              <p className="text-2xl font-extrabold text-[#1865f2]">{sessionReviewed - sessionNewLearned}</p>
-              <p className="text-xs text-[#9299a5] mt-0.5">Reviewed</p>
+              <p className="text-2xl font-extrabold text-[#0071e3]">{sessionReviewed - sessionNewLearned}</p>
+              <p className="text-xs text-[#86868b] mt-0.5">Reviewed</p>
             </div>
-            <div className="w-px h-8 bg-[#e4e6ea]" />
+            <div className="w-px h-8 bg-[#e8e8ed]" />
             <div className="text-center">
               <p className="text-2xl font-extrabold text-[#f5a623]">{sessionNewLearned}</p>
-              <p className="text-xs text-[#9299a5] mt-0.5">New cards</p>
+              <p className="text-xs text-[#86868b] mt-0.5">New cards</p>
             </div>
-            <div className="w-px h-8 bg-[#e4e6ea]" />
+            <div className="w-px h-8 bg-[#e8e8ed]" />
             <div className="text-center">
               <p className="text-2xl font-extrabold text-[#1fab54]">{masteredCount}</p>
-              <p className="text-xs text-[#9299a5] mt-0.5">Mastered</p>
+              <p className="text-xs text-[#86868b] mt-0.5">Mastered</p>
             </div>
           </div>
-          <p className="text-sm text-[#626975] mb-6">
+          <p className="text-sm text-[#6e6e73] mb-6">
             {reviewDue.length > 0
               ? `${reviewDue.length} card${reviewDue.length !== 1 ? 's' : ''} still due for review.`
               : 'All caught up for today! Come back tomorrow.'}
@@ -526,7 +526,7 @@ export default function FlashcardsPage() {
           <div className="flex gap-3">
             <button
               onClick={() => { setSessionCards(null); setSessionComplete(false); }}
-              className="flex-1 py-2.5 rounded-lg border border-[#e4e6ea] text-sm font-semibold text-[#626975] hover:border-[#c8ccd4] transition-colors"
+              className="flex-1 py-2.5 rounded-lg border border-[#e8e8ed] text-sm font-semibold text-[#6e6e73] hover:border-[#d2d2d7] transition-colors"
             >
               Back to deck
             </button>
@@ -553,35 +553,36 @@ export default function FlashcardsPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
         <div className="min-w-0">
-          <h1 className="text-2xl font-extrabold text-[#21242c]">Flashcards</h1>
-          <p className="text-sm text-[#626975] mt-0.5">
+          <p className="eu-date">Library</p>
+          <h1 className="eu-big">Flashcards</h1>
+          <p className="text-sm text-[#6e6e73] mt-0.5">
             {stats.total} cards across {ALL_SECTIONS.length} sections · {stats.mastered} mastered
           </p>
         </div>
         <button
           onClick={() => startSession([...allFlashcards], new Set(), 'browse')}
-          className="flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-lg border border-[#c8ccd4] text-sm font-semibold text-[#626975] hover:border-[var(--ka-blue)] hover:text-[var(--ka-blue)] transition-colors shrink-0"
+          className="eu-pill ghost justify-center shrink-0 !text-[15px]"
         >
           <Sparkles size={14} /> Study all {allFlashcards.length}
         </button>
       </div>
 
       {/* Today's session */}
-      <div className="bg-white border border-[#e4e6ea] rounded-lg p-4 sm:p-5">
-        <p className="text-xs font-bold text-[#9299a5] uppercase tracking-wider mb-4">Today&apos;s Session</p>
+      <div className="eu-panel !p-5 sm:!p-6">
+        <p className="eu-date mb-4">Today&apos;s Session</p>
         <div className="flex flex-wrap items-center gap-4 sm:gap-6 mb-5">
           <div className="text-center">
-            <p className="text-3xl font-extrabold text-[#1865f2] tabular-nums">{reviewDue.length}</p>
-            <p className="text-xs text-[#9299a5] mt-0.5 flex items-center gap-1 justify-center">
+            <p className="text-3xl font-extrabold text-[#0071e3] tabular-nums">{reviewDue.length}</p>
+            <p className="text-xs text-[#86868b] mt-0.5 flex items-center gap-1 justify-center">
               <CalendarClock size={10} /> Due
             </p>
           </div>
-          <div className="text-[#e4e6ea] text-2xl font-thin">+</div>
+          <div className="text-[#e8e8ed] text-2xl font-thin">+</div>
           <div className="text-center">
             <p className="text-3xl font-extrabold text-[#f5a623] tabular-nums">{newCardsQueue.length}</p>
-            <p className="text-xs text-[#9299a5] mt-0.5 flex items-center gap-1 justify-center">
+            <p className="text-xs text-[#86868b] mt-0.5 flex items-center gap-1 justify-center">
               <Star size={10} /> New
-              <span className="text-[#c8ccd4]">({newIntroducedToday}/{newCardsPerDay})</span>
+              <span className="text-[#d2d2d7]">({newIntroducedToday}/{newCardsPerDay})</span>
             </p>
           </div>
           <div className="flex-1 min-w-0" />
@@ -601,10 +602,10 @@ export default function FlashcardsPage() {
         {newCardsPerDay > 0 && (
           <div>
             <div className="flex items-center justify-between mb-1">
-              <span className="text-[10px] text-[#9299a5]">New cards introduced today</span>
-              <span className="text-[10px] font-semibold text-[#9299a5]">{newIntroducedToday} / {newCardsPerDay}</span>
+              <span className="text-[10px] text-[#86868b]">New cards introduced today</span>
+              <span className="text-[10px] font-semibold text-[#86868b]">{newIntroducedToday} / {newCardsPerDay}</span>
             </div>
-            <div className="h-1.5 bg-[#e4e6ea] rounded-full overflow-hidden">
+            <div className="h-1.5 bg-[#e8e8ed] rounded-full overflow-hidden">
               <div
                 className="h-full bg-[#f5a623] rounded-full transition-all duration-500"
                 style={{ width: `${Math.min(100, (newIntroducedToday / newCardsPerDay) * 100)}%` }}
@@ -615,13 +616,13 @@ export default function FlashcardsPage() {
       </div>
 
       {/* Browse tabs */}
-      <div className="flex gap-1 p-1 bg-[#f0f1f3] rounded-lg w-full sm:w-fit overflow-x-auto hide-scrollbar">
+      <div className="flex gap-1 p-1 bg-[#f2f2f5] rounded-lg w-full sm:w-fit overflow-x-auto hide-scrollbar">
         <button
           onClick={() => setBrowseTab('all')}
           className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold transition-all ${
             browseTab === 'all'
-              ? 'bg-white text-[#21242c] shadow-sm'
-              : 'text-[#626975] hover:text-[#21242c]'
+              ? 'bg-white text-[#1d1d1f] shadow-sm'
+              : 'text-[#6e6e73] hover:text-[#1d1d1f]'
           }`}
         >
           <LayoutList size={12} /> All cards
@@ -630,8 +631,8 @@ export default function FlashcardsPage() {
           onClick={() => setBrowseTab('sections')}
           className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold transition-all ${
             browseTab === 'sections'
-              ? 'bg-white text-[#21242c] shadow-sm'
-              : 'text-[#626975] hover:text-[#21242c]'
+              ? 'bg-white text-[#1d1d1f] shadow-sm'
+              : 'text-[#6e6e73] hover:text-[#1d1d1f]'
           }`}
         >
           <BookOpen size={12} /> By section
@@ -640,8 +641,8 @@ export default function FlashcardsPage() {
           onClick={() => setBrowseTab('sets')}
           className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold transition-all ${
             browseTab === 'sets'
-              ? 'bg-white text-[#21242c] shadow-sm'
-              : 'text-[#626975] hover:text-[#21242c]'
+              ? 'bg-white text-[#1d1d1f] shadow-sm'
+              : 'text-[#6e6e73] hover:text-[#1d1d1f]'
           }`}
         >
           <FolderOpen size={12} /> My sets{sets.length > 0 ? ` (${sets.length})` : ''}
@@ -667,20 +668,20 @@ export default function FlashcardsPage() {
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             {[
-              { label: 'Problems',   count: stats.byType.problem,   color: '#1865f2', bg: '#e8f0fe' },
+              { label: 'Problems',   count: stats.byType.problem,   color: '#0071e3', bg: '#e8f2fd' },
               { label: 'Concepts',   count: stats.byType.concept,   color: '#9059ff', bg: '#f3effe' },
               { label: 'Formulas',   count: stats.byType.formula,   color: '#1fab54', bg: '#e6f4ea' },
               { label: 'Principles', count: stats.byType.principle, color: '#f5a623', bg: '#fef9e7' },
             ].map(({ label, count, color, bg }) => (
-              <div key={label} className="bg-white border border-[#e4e6ea] rounded-lg p-4">
+              <div key={label} className="bg-white border border-[#e8e8ed] rounded-lg p-4">
                 <p className="text-2xl font-extrabold" style={{ color }}>{count}</p>
-                <p className="text-xs text-[#9299a5] font-medium mt-0.5">{label}</p>
+                <p className="text-xs text-[#86868b] font-medium mt-0.5">{label}</p>
               </div>
             ))}
           </div>
 
           <div>
-            <p className="text-xs font-semibold text-[#9299a5] uppercase tracking-wider mb-3">
+            <p className="text-xs font-semibold text-[#86868b] uppercase tracking-wider mb-3">
               {cards.length} card{cards.length !== 1 ? 's' : ''}
             </p>
             {(() => {
@@ -690,9 +691,9 @@ export default function FlashcardsPage() {
               );
 
               if (orderedCards.length === 0) return (
-                <div className="text-center py-12 bg-white border border-[#e4e6ea] rounded-lg">
-                  <Brain size={28} className="text-[#9299a5] mx-auto mb-2" />
-                  <p className="text-sm text-[#626975]">No cards match this filter.</p>
+                <div className="text-center py-12 bg-white border border-[#e8e8ed] rounded-lg">
+                  <Brain size={28} className="text-[#86868b] mx-auto mb-2" />
+                  <p className="text-sm text-[#6e6e73]">No cards match this filter.</p>
                 </div>
               );
 
@@ -711,12 +712,12 @@ export default function FlashcardsPage() {
                           <div className="flex items-center justify-between mb-2">
                             <div className="flex items-center gap-2">
                               <span className="text-[10px] font-bold text-[var(--ka-blue)] uppercase tracking-wider">{sec.id}</span>
-                              <h3 className="text-xs font-bold text-[#21242c]">{sec.title}</h3>
-                              <span className="text-[10px] text-[#9299a5]">({secCards.length})</span>
+                              <h3 className="text-xs font-bold text-[#1d1d1f]">{sec.title}</h3>
+                              <span className="text-[10px] text-[#86868b]">({secCards.length})</span>
                             </div>
                             <button
                               onClick={() => startSession(orderedCards, new Set(), 'browse', sectionStartIdx)}
-                              className="flex items-center gap-1 text-[10px] font-semibold text-[#626975] hover:text-[var(--ka-blue)] transition-colors"
+                              className="flex items-center gap-1 text-[10px] font-semibold text-[#6e6e73] hover:text-[var(--ka-blue)] transition-colors"
                             >
                               <Sparkles size={10} /> Study section
                             </button>
@@ -735,14 +736,14 @@ export default function FlashcardsPage() {
                                 <div
                                   key={card.id}
                                   onClick={() => startSession(orderedCards, new Set(), 'browse', globalIdx)}
-                                  className="w-full flex items-center gap-2 sm:gap-3 px-3 sm:px-4 py-3 min-h-[52px] bg-white border border-[#e4e6ea] rounded-lg hover:border-[var(--ka-blue)] hover:bg-[var(--ka-blue-light)] transition-all duration-150 text-left group cursor-pointer"
+                                  className="w-full flex items-center gap-2 sm:gap-3 px-3 sm:px-4 py-3 min-h-[52px] bg-white border border-[#e8e8ed] rounded-lg hover:border-[var(--ka-blue)] hover:bg-[var(--ka-blue-light)] transition-all duration-150 text-left group cursor-pointer"
                                 >
                                   <span
                                     className="w-2 h-2 rounded-full shrink-0"
-                                    style={{ backgroundColor: due ? '#1865f2' : isNew ? '#f5a623' : '#e4e6ea' }}
+                                    style={{ backgroundColor: due ? '#0071e3' : isNew ? '#f5a623' : '#e8e8ed' }}
                                     title={due ? 'Due for review' : isNew ? 'New card' : 'Scheduled'}
                                   />
-                                  <p className="flex-1 text-sm font-medium text-[#21242c] truncate">{title}</p>
+                                  <p className="flex-1 text-sm font-medium text-[#1d1d1f] truncate">{title}</p>
                                   <DifficultyBadge difficulty={card.difficulty} size="sm" />
                                   <span className="hidden sm:inline-flex"><TypeBadge type={card.type} /></span>
                                   <span className="hidden sm:inline-flex">
@@ -755,7 +756,7 @@ export default function FlashcardsPage() {
                                       onCreateSet={createSet}
                                     />
                                   </span>
-                                  <ChevronRight size={13} className="text-[#9299a5] group-hover:text-[var(--ka-blue)] transition-colors shrink-0" />
+                                  <ChevronRight size={13} className="text-[#86868b] group-hover:text-[var(--ka-blue)] transition-colors shrink-0" />
                                 </div>
                               );
                             })}
@@ -785,13 +786,13 @@ export default function FlashcardsPage() {
             const reviewedPct = secCards.length > 0 ? Math.round((reviewed / secCards.length) * 100) : 0;
 
             return (
-              <div key={sec.id} className="bg-white border border-[#e4e6ea] rounded-lg p-4">
+              <div key={sec.id} className="bg-white border border-[#e8e8ed] rounded-lg p-4">
                 <div className="flex items-start justify-between gap-3 mb-3">
                   <div className="flex-1 min-w-0">
                     <div className="flex flex-wrap items-center gap-1.5 mb-0.5">
                       <span className="text-[10px] font-bold text-[var(--ka-blue)] uppercase tracking-wider">{sec.id}</span>
                       {dueCount > 0 && (
-                        <span className="flex items-center gap-0.5 text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-[#e8f0fe] text-[#1865f2]">
+                        <span className="flex items-center gap-0.5 text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-[#e8f2fd] text-[#0071e3]">
                           <CalendarClock size={8} /> {dueCount} due
                         </span>
                       )}
@@ -801,14 +802,14 @@ export default function FlashcardsPage() {
                         </span>
                       )}
                     </div>
-                    <h3 className="text-sm font-bold text-[#21242c] break-words">{sec.title}</h3>
-                    <p className="text-xs text-[#9299a5] mt-0.5">
+                    <h3 className="text-sm font-bold text-[#1d1d1f] break-words">{sec.title}</h3>
+                    <p className="text-xs text-[#86868b] mt-0.5">
                       {secCards.length} cards · {mastered} mastered
                     </p>
                   </div>
                   <button
                     onClick={() => startSession(secCards, new Set(), 'browse')}
-                    className="flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-lg border border-[#c8ccd4] text-xs font-semibold text-[#626975] hover:border-[var(--ka-blue)] hover:text-[var(--ka-blue)] transition-colors shrink-0"
+                    className="flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-lg border border-[#d2d2d7] text-xs font-semibold text-[#6e6e73] hover:border-[var(--ka-blue)] hover:text-[var(--ka-blue)] transition-colors shrink-0"
                     aria-label={`Study section ${sec.id}`}
                   >
                     <Sparkles size={11} />
@@ -819,16 +820,16 @@ export default function FlashcardsPage() {
 
                 {/* Progress bar */}
                 <div className="flex items-center gap-2">
-                  <div className="flex-1 h-1.5 bg-[#e4e6ea] rounded-full overflow-hidden">
+                  <div className="flex-1 h-1.5 bg-[#e8e8ed] rounded-full overflow-hidden">
                     <div
                       className="h-full rounded-full transition-all duration-500"
                       style={{
                         width: `${reviewedPct}%`,
-                        backgroundColor: reviewedPct === 100 ? '#1fab54' : '#1865f2',
+                        backgroundColor: reviewedPct === 100 ? '#1fab54' : '#0071e3',
                       }}
                     />
                   </div>
-                  <span className="text-[10px] font-semibold text-[#9299a5] shrink-0">
+                  <span className="text-[10px] font-semibold text-[#86868b] shrink-0">
                     {reviewed}/{secCards.length} reviewed
                   </span>
                 </div>
@@ -916,20 +917,20 @@ function ShuffleView({
   return (
     <div className="space-y-4">
       {/* Controls */}
-      <div className="bg-white border border-[#e4e6ea] rounded-lg p-4">
+      <div className="bg-white border border-[#e8e8ed] rounded-lg p-4">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div className="min-w-0">
-            <p className="text-sm font-bold text-[#21242c]">
+            <p className="text-sm font-bold text-[#1d1d1f]">
               {activeCards.length} card{activeCards.length !== 1 ? 's' : ''} ready
             </p>
-            <p className="text-xs text-[#9299a5]">
+            <p className="text-xs text-[#86868b]">
               {omitted.size > 0 ? `${omitted.size} omitted · ` : ''}Shuffled from {allCards.length} total
             </p>
           </div>
           <div className="flex items-center gap-2 flex-wrap">
             <button
               onClick={reshuffle}
-              className="flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-lg border border-[#c8ccd4] text-xs font-semibold text-[#626975] hover:border-[var(--ka-blue)] hover:text-[var(--ka-blue)] transition-colors"
+              className="flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-lg border border-[#d2d2d7] text-xs font-semibold text-[#6e6e73] hover:border-[var(--ka-blue)] hover:text-[var(--ka-blue)] transition-colors"
             >
               <Shuffle size={12} /> Reshuffle
             </button>
@@ -945,7 +946,7 @@ function ShuffleView({
 
         {/* Bulk actions */}
         {allCards.length > 0 && (
-          <div className="flex items-center gap-3 mt-3 pt-3 border-t border-[#e4e6ea]">
+          <div className="flex items-center gap-3 mt-3 pt-3 border-t border-[#e8e8ed]">
             <button
               onClick={includeAll}
               disabled={omitted.size === 0}
@@ -953,11 +954,11 @@ function ShuffleView({
             >
               Include all
             </button>
-            <span className="text-[#e4e6ea]">|</span>
+            <span className="text-[#e8e8ed]">|</span>
             <button
               onClick={omitAll}
               disabled={omitted.size === allCards.length}
-              className="text-[10px] font-semibold text-[#626975] hover:underline disabled:opacity-40 disabled:no-underline disabled:cursor-not-allowed"
+              className="text-[10px] font-semibold text-[#6e6e73] hover:underline disabled:opacity-40 disabled:no-underline disabled:cursor-not-allowed"
             >
               Omit all
             </button>
@@ -967,10 +968,10 @@ function ShuffleView({
 
       {/* Card list (shuffled order) */}
       {shuffled.length === 0 ? (
-        <div className="text-center py-12 bg-white border border-[#e4e6ea] rounded-lg">
-          <Shuffle size={28} className="text-[#9299a5] mx-auto mb-2" />
-          <p className="text-sm text-[#626975]">No cards match the current filter.</p>
-          <p className="text-xs text-[#9299a5] mt-1">Try changing the filter above.</p>
+        <div className="text-center py-12 bg-white border border-[#e8e8ed] rounded-lg">
+          <Shuffle size={28} className="text-[#86868b] mx-auto mb-2" />
+          <p className="text-sm text-[#6e6e73]">No cards match the current filter.</p>
+          <p className="text-xs text-[#86868b] mt-1">Try changing the filter above.</p>
         </div>
       ) : (
         <div className="space-y-1">
@@ -987,8 +988,8 @@ function ShuffleView({
                 key={card.id}
                 className={`w-full flex items-center gap-3 px-4 py-3 bg-white border rounded-lg transition-all duration-150 ${
                   isOmitted
-                    ? 'border-[#e4e6ea] opacity-40'
-                    : 'border-[#e4e6ea] hover:border-[var(--ka-blue)] hover:bg-[var(--ka-blue-light)]'
+                    ? 'border-[#e8e8ed] opacity-40'
+                    : 'border-[#e8e8ed] hover:border-[var(--ka-blue)] hover:bg-[var(--ka-blue-light)]'
                 }`}
               >
                 {/* Omit/include toggle */}
@@ -996,8 +997,8 @@ function ShuffleView({
                   onClick={() => toggleOmit(card.id)}
                   className={`shrink-0 transition-colors ${
                     isOmitted
-                      ? 'text-[#9299a5] hover:text-[var(--ka-blue)]'
-                      : 'text-[var(--ka-blue)] hover:text-[#9299a5]'
+                      ? 'text-[#86868b] hover:text-[var(--ka-blue)]'
+                      : 'text-[var(--ka-blue)] hover:text-[#86868b]'
                   }`}
                   title={isOmitted ? 'Include this card' : 'Omit this card'}
                 >
@@ -1006,18 +1007,18 @@ function ShuffleView({
 
                 <span
                   className="w-2 h-2 rounded-full shrink-0"
-                  style={{ backgroundColor: isOmitted ? '#e4e6ea' : due ? '#1865f2' : isNew ? '#f5a623' : '#e4e6ea' }}
+                  style={{ backgroundColor: isOmitted ? '#e8e8ed' : due ? '#0071e3' : isNew ? '#f5a623' : '#e8e8ed' }}
                 />
 
-                <span className="text-[10px] font-semibold text-[#9299a5] shrink-0 w-5 text-center">
+                <span className="text-[10px] font-semibold text-[#86868b] shrink-0 w-5 text-center">
                   {idx + 1}
                 </span>
 
-                <p className={`flex-1 text-sm font-medium truncate ${isOmitted ? 'text-[#9299a5] line-through' : 'text-[#21242c]'}`}>
+                <p className={`flex-1 text-sm font-medium truncate ${isOmitted ? 'text-[#86868b] line-through' : 'text-[#1d1d1f]'}`}>
                   {title}
                 </p>
 
-                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#f0f1f3] text-[#626975] shrink-0">
+                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#f2f2f5] text-[#6e6e73] shrink-0">
                   {card.section}
                 </span>
                 <DifficultyBadge difficulty={card.difficulty} size="sm" />
@@ -1079,7 +1080,7 @@ function MySetsView({
           onChange={(e) => setNewSetTitle(e.target.value)}
           onKeyDown={(e) => { if (e.key === 'Enter') handleCreate(); }}
           placeholder="New set name..."
-          className="flex-1 text-sm border border-[#c8ccd4] rounded-lg px-3 py-2 outline-none focus:border-[var(--ka-blue)] bg-white"
+          className="flex-1 text-sm border border-[#d2d2d7] rounded-lg px-3 py-2 outline-none focus:border-[var(--ka-blue)] bg-white"
         />
         <button
           onClick={handleCreate}
@@ -1091,10 +1092,10 @@ function MySetsView({
       </div>
 
       {sets.length === 0 ? (
-        <div className="text-center py-12 bg-white border border-[#e4e6ea] rounded-lg">
-          <FolderOpen size={28} className="text-[#9299a5] mx-auto mb-2" />
-          <p className="text-sm text-[#626975]">No custom sets yet.</p>
-          <p className="text-xs text-[#9299a5] mt-1">Create a set above, then add cards from the &quot;All cards&quot; tab.</p>
+        <div className="text-center py-12 bg-white border border-[#e8e8ed] rounded-lg">
+          <FolderOpen size={28} className="text-[#86868b] mx-auto mb-2" />
+          <p className="text-sm text-[#6e6e73]">No custom sets yet.</p>
+          <p className="text-xs text-[#86868b] mt-1">Create a set above, then add cards from the &quot;All cards&quot; tab.</p>
         </div>
       ) : (
         <div className="space-y-3">
@@ -1106,7 +1107,7 @@ function MySetsView({
             const isExpanded = expandedId === set.id;
 
             return (
-              <div key={set.id} className="bg-white border border-[#e4e6ea] rounded-lg overflow-hidden">
+              <div key={set.id} className="bg-white border border-[#e8e8ed] rounded-lg overflow-hidden">
                 <div className="p-4">
                   <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
                     <div className="flex-1 min-w-0">
@@ -1120,34 +1121,34 @@ function MySetsView({
                               if (e.key === 'Escape') { setRenamingId(null); setRenameTitle(''); }
                             }}
                             autoFocus
-                            className="flex-1 min-w-[140px] text-sm border border-[#c8ccd4] rounded px-2 py-2 outline-none focus:border-[var(--ka-blue)]"
+                            className="flex-1 min-w-[140px] text-sm border border-[#d2d2d7] rounded px-2 py-2 outline-none focus:border-[var(--ka-blue)]"
                           />
                           <button onClick={() => handleRename(set.id)} className="px-2 py-2 min-h-[36px] text-xs text-[var(--ka-blue)] font-semibold">Save</button>
-                          <button onClick={() => { setRenamingId(null); setRenameTitle(''); }} className="px-2 py-2 min-h-[36px] text-xs text-[#9299a5]">Cancel</button>
+                          <button onClick={() => { setRenamingId(null); setRenameTitle(''); }} className="px-2 py-2 min-h-[36px] text-xs text-[#86868b]">Cancel</button>
                         </div>
                       ) : (
                         <div className="flex items-center gap-2 flex-wrap">
                           <button
                             onClick={() => setExpandedId(isExpanded ? null : set.id)}
-                            className="text-sm font-bold text-[#21242c] hover:text-[var(--ka-blue)] transition-colors break-words text-left"
+                            className="text-sm font-bold text-[#1d1d1f] hover:text-[var(--ka-blue)] transition-colors break-words text-left"
                           >
                             {set.title}
                           </button>
                           {dueInSet > 0 && (
-                            <span className="flex items-center gap-0.5 text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-[#e8f0fe] text-[#1865f2]">
+                            <span className="flex items-center gap-0.5 text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-[#e8f2fd] text-[#0071e3]">
                               <CalendarClock size={8} /> {dueInSet} due
                             </span>
                           )}
                         </div>
                       )}
-                      <p className="text-xs text-[#9299a5] mt-0.5">
+                      <p className="text-xs text-[#86868b] mt-0.5">
                         {setCards.length} card{setCards.length !== 1 ? 's' : ''} · {masteredInSet} mastered · {reviewedCount} reviewed
                       </p>
                     </div>
                     <div className="flex items-center gap-1.5 shrink-0 flex-wrap">
                       <button
                         onClick={() => { setRenamingId(set.id); setRenameTitle(set.title); }}
-                        className="w-9 h-9 flex items-center justify-center rounded-md border border-[#e4e6ea] text-[#9299a5] hover:text-[#626975] hover:border-[#c8ccd4] transition-colors"
+                        className="w-9 h-9 flex items-center justify-center rounded-md border border-[#e8e8ed] text-[#86868b] hover:text-[#6e6e73] hover:border-[#d2d2d7] transition-colors"
                         title="Rename set"
                         aria-label="Rename set"
                       >
@@ -1163,7 +1164,7 @@ function MySetsView({
                           </button>
                           <button
                             onClick={() => setConfirmDeleteId(null)}
-                            className="text-[11px] text-[#9299a5] px-2 py-2 min-h-[36px]"
+                            className="text-[11px] text-[#86868b] px-2 py-2 min-h-[36px]"
                           >
                             Cancel
                           </button>
@@ -1171,7 +1172,7 @@ function MySetsView({
                       ) : (
                         <button
                           onClick={() => setConfirmDeleteId(set.id)}
-                          className="w-9 h-9 flex items-center justify-center rounded-md border border-[#e4e6ea] text-[#9299a5] hover:text-red-500 hover:border-red-200 transition-colors"
+                          className="w-9 h-9 flex items-center justify-center rounded-md border border-[#e8e8ed] text-[#86868b] hover:text-red-500 hover:border-red-200 transition-colors"
                           title="Delete set"
                           aria-label="Delete set"
                         >
@@ -1181,7 +1182,7 @@ function MySetsView({
                       <button
                         onClick={() => handleStudySet(set)}
                         disabled={setCards.length === 0}
-                        className="flex items-center gap-1.5 px-3 py-2 min-h-[36px] rounded-lg border border-[#c8ccd4] text-xs font-semibold text-[#626975] hover:border-[var(--ka-blue)] hover:text-[var(--ka-blue)] transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+                        className="flex items-center gap-1.5 px-3 py-2 min-h-[36px] rounded-lg border border-[#d2d2d7] text-xs font-semibold text-[#6e6e73] hover:border-[var(--ka-blue)] hover:text-[var(--ka-blue)] transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
                       >
                         <Sparkles size={11} /> Study
                       </button>
@@ -1191,16 +1192,16 @@ function MySetsView({
                   {/* Progress bar */}
                   {setCards.length > 0 && (
                     <div className="flex items-center gap-2 mt-3">
-                      <div className="flex-1 h-1.5 bg-[#e4e6ea] rounded-full overflow-hidden">
+                      <div className="flex-1 h-1.5 bg-[#e8e8ed] rounded-full overflow-hidden">
                         <div
                           className="h-full rounded-full transition-all duration-500"
                           style={{
                             width: `${Math.round((reviewedCount / setCards.length) * 100)}%`,
-                            backgroundColor: reviewedCount === setCards.length ? '#1fab54' : '#1865f2',
+                            backgroundColor: reviewedCount === setCards.length ? '#1fab54' : '#0071e3',
                           }}
                         />
                       </div>
-                      <span className="text-[10px] font-semibold text-[#9299a5] shrink-0">
+                      <span className="text-[10px] font-semibold text-[#86868b] shrink-0">
                         {reviewedCount}/{setCards.length} reviewed
                       </span>
                     </div>
@@ -1209,23 +1210,23 @@ function MySetsView({
 
                 {/* Expanded card list */}
                 {isExpanded && setCards.length > 0 && (
-                  <div className="border-t border-[#e4e6ea]">
+                  <div className="border-t border-[#e8e8ed]">
                     {setCards.map((card) => (
-                      <div key={card.id} className="flex items-center gap-3 px-4 py-2.5 hover:bg-[#f7f8fa] transition-colors">
+                      <div key={card.id} className="flex items-center gap-3 px-4 py-2.5 hover:bg-[#f5f5f7] transition-colors">
                         <span
                           className="w-2 h-2 rounded-full shrink-0"
                           style={{
-                            backgroundColor: sm2Cards[card.id] && isDue(sm2Cards[card.id]) ? '#1865f2'
+                            backgroundColor: sm2Cards[card.id] && isDue(sm2Cards[card.id]) ? '#0071e3'
                               : !sm2Cards[card.id] || resolveState(sm2Cards[card.id]) === 'new' ? '#f5a623'
-                              : '#e4e6ea',
+                              : '#e8e8ed',
                           }}
                         />
-                        <p className="flex-1 text-xs text-[#21242c] truncate">{cardTitle(card)}</p>
+                        <p className="flex-1 text-xs text-[#1d1d1f] truncate">{cardTitle(card)}</p>
                         <DifficultyBadge difficulty={card.difficulty} size="sm" />
                         <TypeBadge type={card.type} />
                         <button
                           onClick={() => removeCardFromSet(set.id, card.id)}
-                          className="text-[#9299a5] hover:text-red-500 transition-colors p-1"
+                          className="text-[#86868b] hover:text-red-500 transition-colors p-1"
                           title="Remove from set"
                         >
                           <Trash2 size={10} />
@@ -1235,8 +1236,8 @@ function MySetsView({
                   </div>
                 )}
                 {isExpanded && setCards.length === 0 && (
-                  <div className="border-t border-[#e4e6ea] px-4 py-4 text-center">
-                    <p className="text-xs text-[#9299a5]">No cards in this set. Add cards from the &quot;All cards&quot; tab.</p>
+                  <div className="border-t border-[#e8e8ed] px-4 py-4 text-center">
+                    <p className="text-xs text-[#86868b]">No cards in this set. Add cards from the &quot;All cards&quot; tab.</p>
                   </div>
                 )}
               </div>

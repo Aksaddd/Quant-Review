@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { LayoutDashboard, BookOpen, Layers, Menu, Settings, type LucideIcon } from 'lucide-react';
+import { Library, BookOpen, Layers, Menu, Settings, type LucideIcon } from 'lucide-react';
 import { useProgress } from '@/components/providers/ProgressProvider';
 
 interface MobileNavProps {
@@ -25,10 +25,10 @@ export default function MobileNav({ onOpenMenu }: MobileNavProps) {
   const { dueCards } = useProgress();
 
   const tabs: Tab[] = [
-    { kind: 'link',   href: '/dashboard',      label: 'Home',      icon: LayoutDashboard },
-    { kind: 'link',   href: '/read/chapter-2', label: 'Read',      icon: BookOpen },
+    { kind: 'link',   href: '/dashboard',      label: 'Now',       icon: BookOpen },
+    { kind: 'link',   href: '/read/zhou',      label: 'Read',      icon: Library },
     { kind: 'link',   href: '/flashcards',     label: 'Cards',     icon: Layers },
-    { kind: 'action', label: 'Browse',         icon: Menu,         onClick: () => onOpenMenu?.() },
+    { kind: 'action', label: 'Contents',       icon: Menu,         onClick: () => onOpenMenu?.() },
     { kind: 'link',   href: '/settings',       label: 'Settings',  icon: Settings },
   ];
 
@@ -48,7 +48,9 @@ export default function MobileNav({ onOpenMenu }: MobileNavProps) {
         {tabs.map((tab) => {
           const active =
             tab.kind === 'link' &&
-            (pathname === tab.href || pathname.startsWith(tab.href + '/'));
+            (pathname === tab.href ||
+              pathname.startsWith(tab.href + '/') ||
+              (tab.label === 'Read' && pathname.startsWith('/read/')));
           const hasBadge = tab.label === 'Cards' && dueCards.length > 0;
           const Icon = tab.icon;
 

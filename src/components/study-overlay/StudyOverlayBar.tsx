@@ -28,14 +28,14 @@ export default function StudyOverlayBar() {
     >
       {enabled && total > 0 && (
         <div
-          className="flex items-center gap-3 px-3.5 py-2 rounded-full bg-white/90 backdrop-blur border border-[#e4e6ea] shadow-sm text-[11px] font-medium text-[#21242c] tabular-nums"
+          className="flex items-center gap-3 px-3.5 py-2 rounded-full bg-white/90 backdrop-blur border border-[#e8e8ed] shadow-sm text-[11px] font-medium text-[#1d1d1f] tabular-nums"
           style={{ backdropFilter: 'saturate(180%) blur(16px)' }}
         >
           <span className="text-[#1e6b34]">✓ {counts.got}</span>
           <span className="text-[#8a5a00]">~ {counts.partial}</span>
           <span className="text-[#a21f1f]">− {counts.blank}</span>
-          <span className="text-[#9299a5]">·</span>
-          <span className="text-[#626975]">{accuracy}% recalled</span>
+          <span className="text-[#86868b]">·</span>
+          <span className="text-[#6e6e73]">{accuracy}% recalled</span>
         </div>
       )}
 
@@ -44,7 +44,7 @@ export default function StudyOverlayBar() {
           type="button"
           onClick={toggleMasks}
           title={masksOn ? 'Show all answers (disable masks)' : 'Hide answers again (re-enable masks)'}
-          className="flex items-center gap-1.5 px-3 py-2 rounded-full bg-white/90 backdrop-blur border border-[#e4e6ea] shadow-sm text-[12px] font-medium text-[#21242c] hover:bg-white transition-colors"
+          className="flex items-center gap-1.5 px-3 py-2 rounded-full bg-white/90 backdrop-blur border border-[#e8e8ed] shadow-sm text-[12px] font-medium text-[#1d1d1f] hover:bg-white transition-colors"
           style={{ backdropFilter: 'saturate(180%) blur(16px)' }}
           aria-pressed={!masksOn}
         >
@@ -58,7 +58,7 @@ export default function StudyOverlayBar() {
           type="button"
           onClick={resetSession}
           title="Reset session counts and re-hide every answer on this page"
-          className="flex items-center gap-1.5 px-3 py-2 rounded-full bg-white/90 backdrop-blur border border-[#e4e6ea] shadow-sm text-[12px] font-medium text-[#21242c] hover:bg-white transition-colors"
+          className="flex items-center gap-1.5 px-3 py-2 rounded-full bg-white/90 backdrop-blur border border-[#e8e8ed] shadow-sm text-[12px] font-medium text-[#1d1d1f] hover:bg-white transition-colors"
           style={{ backdropFilter: 'saturate(180%) blur(16px)' }}
         >
           <RotateCcw size={13} />
@@ -71,9 +71,9 @@ export default function StudyOverlayBar() {
         onClick={toggle}
         className="flex items-center gap-2 px-4 py-2.5 rounded-full shadow-md text-[13px] font-semibold tracking-tight transition-all duration-200 active:scale-[0.97]"
         style={{
-          background: enabled ? 'var(--eureka-accent, #1865f2)' : '#ffffff',
-          color: enabled ? '#ffffff' : '#21242c',
-          border: enabled ? '1px solid transparent' : '1px solid #e4e6ea',
+          background: enabled ? 'var(--eureka-accent, #0071e3)' : '#ffffff',
+          color: enabled ? '#ffffff' : '#1d1d1f',
+          border: enabled ? '1px solid transparent' : '1px solid #e8e8ed',
           transitionTimingFunction: 'var(--ease-standard)',
         }}
         aria-pressed={enabled}

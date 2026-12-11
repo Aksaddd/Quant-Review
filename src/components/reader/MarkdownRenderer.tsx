@@ -92,7 +92,7 @@ export default function MarkdownRenderer({ content, className = '' }: MarkdownRe
                     src={src}
                     alt={alt ?? ''}
                     loading="lazy"
-                    className="block max-w-[340px] max-h-[280px] w-auto h-auto rounded-md border border-[#e4e6ea] shadow-sm"
+                    className="block max-w-[340px] max-h-[280px] w-auto h-auto rounded-md border border-[#e8e8ed] shadow-sm"
                   />
                 </a>
               );
@@ -110,10 +110,10 @@ export default function MarkdownRenderer({ content, className = '' }: MarkdownRe
                     src={src}
                     alt={alt ?? ''}
                     loading="lazy"
-                    className="block w-[260px] max-w-full h-auto rounded-md border border-[#e4e6ea] shadow-sm group-hover:shadow-md group-hover:border-[#1865f2] transition-all"
+                    className="block w-[260px] max-w-full h-auto rounded-md border border-[#e8e8ed] shadow-sm group-hover:shadow-md group-hover:border-[#0071e3] transition-all"
                   />
                   {alt && (
-                    <span className="block mt-2 text-[11px] text-[#9299a5] italic">
+                    <span className="block mt-2 text-[11px] text-[#86868b] italic">
                       {alt}
                     </span>
                   )}

@@ -38,21 +38,21 @@ export default function RecallQueue({ heading, prompts }: RecallQueueProps) {
         onClick={() => setOpen(!open)}
         className="w-full flex items-center gap-2 px-4 py-3 text-left"
       >
-        <ListChecks size={15} className="text-[#1865f2]" />
+        <ListChecks size={15} className="text-[#0071e3]" />
         <span className="flex-1 text-[12px] font-semibold uppercase tracking-wider text-[#1d1d1f]">
           Recall queue · {heading}
         </span>
-        <span className="text-[11px] text-[#626975]">{prompts.length} cues</span>
+        <span className="text-[11px] text-[#6e6e73]">{prompts.length} cues</span>
         {open ? (
-          <ChevronDown size={14} className="text-[#9299a5]" />
+          <ChevronDown size={14} className="text-[#86868b]" />
         ) : (
-          <ChevronRight size={14} className="text-[#9299a5]" />
+          <ChevronRight size={14} className="text-[#86868b]" />
         )}
       </button>
 
       {open && (
         <div className="border-t border-[#d8e6ff] px-4 py-3">
-          <p className="text-[12px] text-[#626975] leading-relaxed mb-3">
+          <p className="text-[12px] text-[#6e6e73] leading-relaxed mb-3">
             Before scrolling, try to recall each cue from memory. Then jump down to verify and
             self-rate.
           </p>
@@ -61,9 +61,9 @@ export default function RecallQueue({ heading, prompts }: RecallQueueProps) {
               <li key={p.anchorId}>
                 <a
                   href={`#${p.anchorId}`}
-                  className="flex gap-3 text-[13px] text-[#21242c] leading-snug hover:bg-white rounded-md px-2 py-1 transition-colors"
+                  className="flex gap-3 text-[13px] text-[#1d1d1f] leading-snug hover:bg-white rounded-md px-2 py-1 transition-colors"
                 >
-                  <span className="w-5 h-5 rounded-full bg-white border border-[#d8e6ff] text-[11px] font-semibold text-[#1865f2] flex items-center justify-center shrink-0 mt-0.5 tabular-nums">
+                  <span className="w-5 h-5 rounded-full bg-white border border-[#d8e6ff] text-[11px] font-semibold text-[#0071e3] flex items-center justify-center shrink-0 mt-0.5 tabular-nums">
                     {i + 1}
                   </span>
                   <span className="flex-1">{p.label}</span>

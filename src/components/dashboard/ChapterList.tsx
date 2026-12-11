@@ -36,7 +36,7 @@ export default function ChapterList() {
   return (
     <div>
       <div className="flex items-center justify-between mb-4">
-        <h2 className="text-[17px] font-semibold tracking-tight text-[#1d1d1f]">Reference Chapters</h2>
+        <h2 className="text-[22px] font-bold tracking-[-0.022em] text-[#1d1d1f]">The Textbook · Chapters 3–7</h2>
         <span className="text-[11px] text-[#86868b]">Chapters 3–7 · Textbook + problems</span>
       </div>
 

@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import Sidebar from './Sidebar';
 import MobileNav from './MobileNav';
@@ -16,6 +17,8 @@ import { useSessionStore } from '@/stores/useSessionStore';
 import { useIdleChrome } from '@/hooks/useIdleChrome';
 import { useKeyboardShortcuts } from '@/hooks/useKeyboardShortcuts';
 import CommandBar from '@/components/layout/CommandBar';
+import BookBar from '@/components/layout/BookBar';
+import { bookForPath } from '@/data/library';
 
 interface AppShellProps {
   children: React.ReactNode;
@@ -30,6 +33,10 @@ export default function AppShell({ children, pageTitle }: AppShellProps) {
   useKeyboardShortcuts();
 
   const [drawerOpen, setDrawerOpen] = useState(false);
+  // Eureka's flow: the library has the sidebar; inside a book, the book's
+  // own bar runs across the top and the sidebar steps aside.
+  const pathname = usePathname();
+  const book = bookForPath(pathname);
   const openDrawer = () => setDrawerOpen(true);
   const closeDrawer = () => setDrawerOpen(false);
 
@@ -39,10 +46,10 @@ export default function AppShell({ children, pageTitle }: AppShellProps) {
   return (
     <ProgressProvider>
       <ReadingSettingsSync />
-      <div className="eureka-active flex h-[100dvh] overflow-hidden bg-[var(--surface-0)]">
+      <div className="eureka-active flex h-[100dvh] overflow-hidden bg-white">
         {/* Desktop sidebar — fades on idle / focus */}
         <AnimatePresence>
-          {showChrome && (
+          {showChrome && !book && (
             <motion.div
               key="sidebar"
               initial={{ opacity: 0, x: -16 }}
@@ -58,17 +65,21 @@ export default function AppShell({ children, pageTitle }: AppShellProps) {
 
         {/* Main content */}
         <div className="flex-1 flex flex-col min-w-0">
-          {/* Mobile top bar */}
+          {/* Book bar (inside a book) or mobile top bar (in the library) */}
           <AnimatePresence>
             {showChrome && (
               <motion.div
-                key="topbar"
+                key={book ? 'bookbar' : 'topbar'}
                 initial={{ opacity: 0, y: -8 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8, pointerEvents: 'none' }}
                 transition={CHROME_SPRING}
               >
-                <AppTopBar title={pageTitle} onOpenMenu={openDrawer} />
+                {book ? (
+                  <BookBar book={book} onOpenContents={openDrawer} />
+                ) : (
+                  <AppTopBar title={pageTitle} onOpenMenu={openDrawer} />
+                )}
               </motion.div>
             )}
           </AnimatePresence>

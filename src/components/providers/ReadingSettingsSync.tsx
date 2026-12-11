@@ -29,7 +29,7 @@ export default function ReadingSettingsSync() {
     root.setAttribute('data-accent', accent);
     root.setAttribute('data-text-contrast', textContrast);
 
-    const accentHue = ACCENT_HUES[accent]?.hue ?? ACCENT_HUES.teal.hue;
+    const accentHue = ACCENT_HUES[accent]?.hue ?? ACCENT_HUES.blue.hue;
     root.style.setProperty('--eureka-accent', accentHue);
     root.style.setProperty(
       '--eureka-accent-tint',

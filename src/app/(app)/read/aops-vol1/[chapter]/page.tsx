@@ -136,21 +136,21 @@ function SourcePages({
   return (
     <details className="mt-12 group" open={defaultOpen}>
       <summary className="cursor-pointer list-none flex items-center gap-2 px-4 py-3 rounded-lg bg-[#f6faff] border border-[#d8e6ff] hover:bg-[#eef4fb] transition-colors">
-        <Images size={14} className="text-[#1865f2]" />
+        <Images size={14} className="text-[#0071e3]" />
         <span className="text-[13px] font-semibold text-[#1d1d1f]">
           {defaultOpen
             ? 'Figures: original textbook page scans'
             : 'Source pages from the original textbook'}
         </span>
-        <span className="text-[12px] text-[#626975] tabular-nums">
+        <span className="text-[12px] text-[#6e6e73] tabular-nums">
           ({pages.length} pages, pp {chapter.bookPages[0]}–{chapter.bookPages[1]})
         </span>
         <ChevronRight
           size={14}
-          className="ml-auto text-[#9299a5] transition-transform group-open:rotate-90"
+          className="ml-auto text-[#86868b] transition-transform group-open:rotate-90"
         />
       </summary>
-      <p className="mt-3 px-1 text-[12px] text-[#626975] leading-relaxed">
+      <p className="mt-3 px-1 text-[12px] text-[#6e6e73] leading-relaxed">
         {defaultOpen
           ? "This chapter's figures haven't been extracted as standalone diagrams yet — refer to the full-page scans below for any problem that mentions a figure."
           : 'Reference: full-page scans from the printed book. Individual figures are already extracted and inlined with the prose above; use this gallery to see surrounding context or to verify a transcription.'}
@@ -162,7 +162,7 @@ function SourcePages({
             href={`/api/aops-vol1/page/${p.pdf}`}
             target="_blank"
             rel="noreferrer"
-            className="block rounded-lg overflow-hidden border border-[#e4e6ea] hover:border-[#1865f2] hover:shadow-md transition-all bg-white"
+            className="block rounded-lg overflow-hidden border border-[#e8e8ed] hover:border-[#0071e3] hover:shadow-md transition-all bg-white"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -171,9 +171,9 @@ function SourcePages({
               loading="lazy"
               className="w-full h-auto block"
             />
-            <div className="px-3 py-2 text-[11px] text-[#626975] flex items-center justify-between border-t border-[#e4e6ea]">
-              <span className="font-semibold text-[#21242c]">Page {p.book}</span>
-              <span className="tabular-nums text-[#9299a5]">PDF {p.pdf}</span>
+            <div className="px-3 py-2 text-[11px] text-[#6e6e73] flex items-center justify-between border-t border-[#e8e8ed]">
+              <span className="font-semibold text-[#1d1d1f]">Page {p.book}</span>
+              <span className="tabular-nums text-[#86868b]">PDF {p.pdf}</span>
             </div>
           </a>
         ))}
@@ -199,18 +199,18 @@ export default async function AopsVol1ChapterPage({
   return (
     <div className="max-w-3xl mx-auto px-6 py-10">
       {/* Breadcrumb */}
-      <nav className="flex items-center gap-2 text-[12px] text-[#626975] mb-6">
-        <Link href="/read/aops-vol1" className="hover:text-[#21242c]">
+      <nav className="flex items-center gap-2 text-[12px] text-[#6e6e73] mb-6">
+        <Link href="/read/aops-vol1" className="hover:text-[#1d1d1f]">
           AoPS Vol. 1
         </Link>
         <ChevronRight size={12} />
-        <span className="text-[#9299a5]">Chapter {chapter.number}</span>
+        <span className="text-[#86868b]">Chapter {chapter.number}</span>
       </nav>
 
       {/* Title */}
       <header className="mb-8">
         <div className="flex items-center gap-3 mb-3">
-          <span className="text-[11px] font-bold text-[#9299a5] tabular-nums">
+          <span className="text-[11px] font-bold text-[#86868b] tabular-nums">
             CHAPTER {chapter.number}
           </span>
           {chapter.highlight && (
@@ -219,7 +219,7 @@ export default async function AopsVol1ChapterPage({
               High-value
             </span>
           )}
-          <span className="text-[11px] text-[#9299a5] tabular-nums">
+          <span className="text-[11px] text-[#86868b] tabular-nums">
             pp {chapter.bookPages[0]}–{chapter.bookPages[1]}
           </span>
         </div>
@@ -243,15 +243,15 @@ export default async function AopsVol1ChapterPage({
       />
 
       {/* Prev / Next */}
-      <nav className="mt-12 pt-6 border-t border-[#e4e6ea] flex items-center justify-between">
+      <nav className="mt-12 pt-6 border-t border-[#e8e8ed] flex items-center justify-between">
         {prev ? (
           <Link
             href={`/read/aops-vol1/${prev.number}`}
-            className="flex items-center gap-2 text-[13px] text-[#626975] hover:text-[#21242c] group"
+            className="flex items-center gap-2 text-[13px] text-[#6e6e73] hover:text-[#1d1d1f] group"
           >
             <ChevronLeft size={14} />
             <span>
-              <span className="block text-[10px] uppercase tracking-wider text-[#9299a5]">
+              <span className="block text-[10px] uppercase tracking-wider text-[#86868b]">
                 Previous
               </span>
               <span className="block">Ch {prev.number}: {prev.title}</span>
@@ -263,10 +263,10 @@ export default async function AopsVol1ChapterPage({
         {next ? (
           <Link
             href={`/read/aops-vol1/${next.number}`}
-            className="flex items-center gap-2 text-[13px] text-[#626975] hover:text-[#21242c] text-right group"
+            className="flex items-center gap-2 text-[13px] text-[#6e6e73] hover:text-[#1d1d1f] text-right group"
           >
             <span>
-              <span className="block text-[10px] uppercase tracking-wider text-[#9299a5]">
+              <span className="block text-[10px] uppercase tracking-wider text-[#86868b]">
                 Next
               </span>
               <span className="block">Ch {next.number}: {next.title}</span>

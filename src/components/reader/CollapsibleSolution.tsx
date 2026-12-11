@@ -103,7 +103,7 @@ export default function CollapsibleSolution({ solution, finalAnswer }: Collapsib
   if (isSingleBlock) {
     return (
       <div>
-        <div className="prose-reading text-[#21242c]">
+        <div className="prose-reading text-[#1d1d1f]">
           <MarkdownRenderer content={solution} />
         </div>
         {finalAnswer && <FinalAnswerBox answer={finalAnswer} />}
@@ -115,12 +115,12 @@ export default function CollapsibleSolution({ solution, finalAnswer }: Collapsib
     <div>
       {/* Controls */}
       <div className="flex items-center justify-between mb-3">
-        <span className="text-[10px] font-bold text-[#9299a5] uppercase tracking-wider">
+        <span className="text-[10px] font-bold text-[#86868b] uppercase tracking-wider">
           {steps.length} steps
         </span>
         <button
           onClick={allExpanded ? collapseAll : expandAll}
-          className="text-[10px] font-semibold text-[#1865f2] hover:underline"
+          className="text-[10px] font-semibold text-[#0071e3] hover:underline"
         >
           {allExpanded ? 'Collapse all' : 'Expand all'}
         </button>
@@ -134,23 +134,23 @@ export default function CollapsibleSolution({ solution, finalAnswer }: Collapsib
             <div
               key={i}
               className={`border rounded-lg overflow-hidden transition-colors ${
-                isOpen ? 'border-[#1865f2]/30 bg-[#fafbff]' : 'border-[#e4e6ea]'
+                isOpen ? 'border-[#0071e3]/30 bg-[#fafbff]' : 'border-[#e8e8ed]'
               }`}
             >
               <button
                 onClick={() => toggleStep(i)}
-                className="w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-[#f7f8fa] transition-colors"
+                className="w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-[#f5f5f7] transition-colors"
               >
                 <motion.div
                   animate={{ rotate: isOpen ? 90 : 0 }}
                   transition={{ duration: 0.15 }}
                 >
-                  <ChevronRight size={14} className="text-[#9299a5]" />
+                  <ChevronRight size={14} className="text-[#86868b]" />
                 </motion.div>
-                <span className="w-6 h-6 rounded-full bg-[#f0f1f3] flex items-center justify-center text-[10px] font-bold text-[#626975] shrink-0">
+                <span className="w-6 h-6 rounded-full bg-[#f2f2f5] flex items-center justify-center text-[10px] font-bold text-[#6e6e73] shrink-0">
                   {i + 1}
                 </span>
-                <span className="text-sm font-semibold text-[#21242c] flex-1 truncate">
+                <span className="text-sm font-semibold text-[#1d1d1f] flex-1 truncate">
                   {step.title}
                 </span>
               </button>
@@ -165,7 +165,7 @@ export default function CollapsibleSolution({ solution, finalAnswer }: Collapsib
                     className="overflow-hidden"
                   >
                     <div className="px-4 pb-4 pt-1 ml-[52px]">
-                      <div className="prose-reading text-[#21242c]">
+                      <div className="prose-reading text-[#1d1d1f]">
                         <MarkdownRenderer content={step.content} />
                       </div>
                     </div>

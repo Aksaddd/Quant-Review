@@ -18,7 +18,7 @@ const Excalidraw = dynamic(
     const mod = await import('@excalidraw/excalidraw');
     return mod.Excalidraw;
   },
-  { ssr: false, loading: () => <div className="flex items-center justify-center h-full text-sm text-[#9299a5] p-4 animate-pulse">Loading canvas...</div> }
+  { ssr: false, loading: () => <div className="flex items-center justify-center h-full text-sm text-[#86868b] p-4 animate-pulse">Loading canvas...</div> }
 );
 
 export interface CanvasSnapshot {
@@ -97,7 +97,7 @@ export default function ApproachCanvas({
           </div>
           <button
             onClick={() => setExpanded(false)}
-            className="text-xs text-[#9299a5] hover:text-[#626975] transition-colors"
+            className="text-xs text-[#86868b] hover:text-[#6e6e73] transition-colors"
           >
             Collapse
           </button>
@@ -124,17 +124,17 @@ export default function ApproachCanvas({
       <motion.div
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
-        className={`rounded-lg border-2 border-dashed border-[#1865f2]/30 bg-white overflow-hidden ${
-          fullscreen ? 'fixed inset-4 z-50 border-solid border-[#1865f2] shadow-2xl' : ''
+        className={`rounded-lg border-2 border-dashed border-[#0071e3]/30 bg-white overflow-hidden ${
+          fullscreen ? 'fixed inset-4 z-50 border-solid border-[#0071e3] shadow-2xl' : ''
         }`}
       >
         {/* Header — problem statement */}
-        <div className="flex items-start justify-between gap-3 px-4 py-3 bg-[#f4f7fe] border-b border-[#1865f2]/10">
-          <div className="flex-1 min-w-0 prose-reading text-sm text-[#21242c]">
+        <div className="flex items-start justify-between gap-3 px-4 py-3 bg-[#f4f7fe] border-b border-[#0071e3]/10">
+          <div className="flex-1 min-w-0 prose-reading text-sm text-[#1d1d1f]">
             {problemSetup ? (
               <MarkdownRenderer content={problemSetup} />
             ) : (
-              <span className="text-xs font-bold text-[#1865f2] uppercase tracking-wider">
+              <span className="text-xs font-bold text-[#0071e3] uppercase tracking-wider">
                 Your approach first
               </span>
             )}
@@ -142,14 +142,14 @@ export default function ApproachCanvas({
           <div className="flex items-center gap-2 shrink-0">
             <button
               onClick={handleClear}
-              className="flex items-center gap-1 px-2 py-1 rounded text-xs text-[#9299a5] hover:text-[#e53e3e] hover:bg-red-50 transition-colors"
+              className="flex items-center gap-1 px-2 py-1 rounded text-xs text-[#86868b] hover:text-[#e53e3e] hover:bg-red-50 transition-colors"
               title="Clear canvas"
             >
               <Trash2 size={12} />
             </button>
             <button
               onClick={() => setFullscreen(!fullscreen)}
-              className="flex items-center gap-1 px-2 py-1 rounded text-xs text-[#9299a5] hover:text-[#1865f2] hover:bg-blue-50 transition-colors"
+              className="flex items-center gap-1 px-2 py-1 rounded text-xs text-[#86868b] hover:text-[#0071e3] hover:bg-blue-50 transition-colors"
               title={fullscreen ? 'Exit fullscreen' : 'Fullscreen'}
             >
               {fullscreen ? <Minimize2 size={12} /> : <Maximize2 size={12} />}
@@ -175,16 +175,16 @@ export default function ApproachCanvas({
         </div>
 
         {/* Footer actions */}
-        <div className="flex items-center justify-between px-4 py-3 bg-[#f4f7fe] border-t border-[#1865f2]/10">
+        <div className="flex items-center justify-between px-4 py-3 bg-[#f4f7fe] border-t border-[#0071e3]/10">
           <button
             onClick={() => onSubmit({ elements: [], appState: {}, files: {} })}
-            className="text-xs text-[#9299a5] hover:text-[#626975] transition-colors"
+            className="text-xs text-[#86868b] hover:text-[#6e6e73] transition-colors"
           >
             Skip
           </button>
           <button
             onClick={handleSubmit}
-            className="flex items-center gap-2 px-4 py-2 rounded-lg bg-[#1865f2] text-white text-sm font-semibold hover:bg-[#1254cc] transition-colors"
+            className="flex items-center gap-2 px-4 py-2 rounded-lg bg-[#0071e3] text-white text-sm font-semibold hover:bg-[#1254cc] transition-colors"
           >
             <PenLine size={13} />
             Submit & reveal hints

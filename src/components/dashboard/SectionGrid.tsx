@@ -34,7 +34,7 @@ export default function SectionGrid({ sections }: SectionGridProps) {
   return (
     <div>
       <div className="flex items-center justify-between mb-4">
-        <h2 className="text-[17px] font-semibold tracking-tight text-[#1d1d1f]">Course Units</h2>
+        <h2 className="text-[22px] font-bold tracking-[-0.022em] text-[#1d1d1f]">Brain Teasers · Units</h2>
         <Link
           href="/read/chapter-2"
           className="text-[13px] font-semibold hover:underline flex items-center gap-1"

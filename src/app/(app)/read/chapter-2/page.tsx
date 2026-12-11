@@ -31,7 +31,7 @@ export default function Chapter2Page() {
             <Link
               href="/dashboard"
               aria-label="Back to dashboard"
-              className="lg:hidden w-9 h-9 -ml-1.5 flex items-center justify-center rounded-full text-[#626975] hover:text-[#21242c] hover:bg-[#f0f1f3] transition-colors shrink-0"
+              className="lg:hidden w-9 h-9 -ml-1.5 flex items-center justify-center rounded-full text-[#6e6e73] hover:text-[#1d1d1f] hover:bg-[#f2f2f5] transition-colors shrink-0"
             >
               <ChevronLeft size={18} />
             </Link>
@@ -43,7 +43,7 @@ export default function Chapter2Page() {
           {/* Progress + settings */}
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <div className="flex items-center gap-1.5 sm:gap-2">
-              <div className="w-16 sm:w-28 h-1.5 bg-[#e4e6ea] rounded-full overflow-hidden">
+              <div className="w-16 sm:w-28 h-1.5 bg-[#e8e8ed] rounded-full overflow-hidden">
                 <div
                   className="h-full bg-[var(--ka-blue)] rounded-full transition-all duration-500"
                   style={{ width: `${pct}%` }}
@@ -64,8 +64,8 @@ export default function Chapter2Page() {
           <p className="text-xs font-bold text-[var(--ka-blue)] uppercase tracking-widest mb-1">
             Chapter 2
           </p>
-          <h1 className="text-2xl font-extrabold text-[#21242c] mb-2">Brain Teasers</h1>
-          <p className="text-sm text-[#626975] leading-relaxed max-w-2xl">
+          <h1 className="text-2xl font-extrabold text-[#1d1d1f] mb-2">Brain Teasers</h1>
+          <p className="text-sm text-[#6e6e73] leading-relaxed max-w-2xl">
             Brain teasers are a staple of quantitative finance interviews. This chapter covers nine
             categories of problem-solving techniques — from simplification and logic reasoning to
             modular arithmetic and proof by contradiction — each illustrated with problems from
@@ -73,12 +73,12 @@ export default function Chapter2Page() {
           </p>
 
           {/* Section pills */}
-          <div className="flex flex-wrap gap-2 mt-4 pt-4 border-t border-[#e4e6ea]">
+          <div className="flex flex-wrap gap-2 mt-4 pt-4 border-t border-[#e8e8ed]">
             {SECTIONS.map((sec) => (
               <a
                 key={sec.id}
                 href={`#section-${sec.id}`}
-                className="px-2.5 py-1 rounded-full bg-[#f0f1f3] text-[#626975] text-xs font-medium
+                className="px-2.5 py-1 rounded-full bg-[#f2f2f5] text-[#6e6e73] text-xs font-medium
                   hover:bg-[var(--ka-blue-light)] hover:text-[var(--ka-blue)] transition-colors"
               >
                 {sec.id} {sec.title}

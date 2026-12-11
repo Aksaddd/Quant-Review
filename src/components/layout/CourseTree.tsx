@@ -27,9 +27,9 @@ function masteryLevel(pct: number): 0 | 1 | 2 | 3 {
   return 3;
 }
 
-const MASTERY_COLORS = ['bg-[#e4e6ea]', 'bg-[#a3c4f3]', 'bg-[#1865f2]', 'bg-[#1fab54]'];
+const MASTERY_COLORS = ['bg-[#e8e8ed]', 'bg-[#a9cdf7]', 'bg-[#0071e3]', 'bg-[#1fab54]'];
 
-interface SidebarNavProps {
+interface CourseTreeProps {
   /** Optional callback invoked when a navigation link is tapped (used to close the mobile drawer). */
   onNavigate?: () => void;
   /** When true, renders without the brand logo header (drawer provides its own). */
@@ -40,7 +40,7 @@ interface SidebarNavProps {
  * Inner sidebar navigation — usable on the desktop sticky rail and inside the
  * mobile drawer. Structurally identical so users build a single mental model.
  */
-export default function SidebarNav({ onNavigate, hideBrand = false }: SidebarNavProps) {
+export default function CourseTree({ onNavigate, hideBrand = false }: CourseTreeProps) {
   const pathname = usePathname();
   const { sectionStats, totalSolved, totalProblems, reviewDue, newCardsQueue, getProblemStatus } = useProgress();
   const [chapOpen, setChapOpen] = useState(true);
@@ -118,7 +118,7 @@ export default function SidebarNav({ onNavigate, hideBrand = false }: SidebarNav
         })}
       </nav>
 
-      <div className="mx-4 my-2 border-t border-[#e4e6ea] shrink-0" />
+      <div className="mx-4 my-2 border-t border-[#e8e8ed] shrink-0" />
 
       {/* Overall progress — pinned above all course content */}
       <div className="px-4 pt-3 pb-3 shrink-0">
@@ -148,7 +148,7 @@ export default function SidebarNav({ onNavigate, hideBrand = false }: SidebarNav
         </div>
       </div>
 
-      <div className="mx-4 mb-1 border-t border-[#e4e6ea] shrink-0" />
+      <div className="mx-4 mb-1 border-t border-[#e8e8ed] shrink-0" />
 
       {/* Scrollable course nav */}
       <div className="flex-1 overflow-y-auto px-3 pb-2">
@@ -156,7 +156,7 @@ export default function SidebarNav({ onNavigate, hideBrand = false }: SidebarNav
         {/* Chapter 1 */}
         <button
           onClick={() => setCh1Open(!ch1Open)}
-          className="w-full flex items-center gap-2 px-3 py-2.5 min-h-[44px] text-xs font-bold text-[#626975] uppercase tracking-wider hover:text-[#21242c] transition-colors"
+          className="w-full flex items-center gap-2 px-3 py-2.5 min-h-[44px] text-xs font-bold text-[#6e6e73] uppercase tracking-wider hover:text-[#1d1d1f] transition-colors"
         >
           <BookOpen size={13} />
           <span className="flex-1 text-left">Chapter 1 · Principles</span>
@@ -170,12 +170,12 @@ export default function SidebarNav({ onNavigate, hideBrand = false }: SidebarNav
                 key={i}
                 onClick={handleNav}
                 href={`/read/chapter-1#ch1-0${i + 1}-${['broad-knowledge','practice-skills','listen-carefully','speak-your-mind','reasonable-assumptions'][i]}`}
-                className="flex items-center gap-2.5 px-3 py-2.5 min-h-[40px] rounded-lg hover:bg-[#f0f1f3] transition-colors group"
+                className="flex items-center gap-2.5 px-3 py-2.5 min-h-[40px] rounded-lg hover:bg-[#f2f2f5] transition-colors group"
               >
                 <span className="w-4 h-4 rounded-full text-white flex items-center justify-center text-[9px] font-semibold shrink-0" style={{ background: 'var(--eureka-accent)' }}>
                   {i + 1}
                 </span>
-                <span className="flex-1 text-[13px] text-[#626975] group-hover:text-[#21242c] leading-snug transition-colors truncate">
+                <span className="flex-1 text-[13px] text-[#6e6e73] group-hover:text-[#1d1d1f] leading-snug transition-colors truncate">
                   {title}
                 </span>
               </Link>
@@ -186,7 +186,7 @@ export default function SidebarNav({ onNavigate, hideBrand = false }: SidebarNav
         {/* Chapter 2 */}
         <button
           onClick={() => setChapOpen(!chapOpen)}
-          className="w-full flex items-center gap-2 px-3 py-2.5 min-h-[44px] text-xs font-bold text-[#626975] uppercase tracking-wider hover:text-[#21242c] transition-colors"
+          className="w-full flex items-center gap-2 px-3 py-2.5 min-h-[44px] text-xs font-bold text-[#6e6e73] uppercase tracking-wider hover:text-[#1d1d1f] transition-colors"
         >
           <BookOpen size={13} />
           <span className="flex-1 text-left">Chapter 2 · Brain Teasers</span>
@@ -210,22 +210,22 @@ export default function SidebarNav({ onNavigate, hideBrand = false }: SidebarNav
                   <Link
                     href={`/read/chapter-2#section-${sec.id}`}
                     onClick={() => { toggleSection(sec.id); handleNav(); }}
-                    className="flex items-center gap-2.5 px-3 py-2.5 min-h-[40px] rounded-lg hover:bg-[#f0f1f3] transition-colors group"
+                    className="flex items-center gap-2.5 px-3 py-2.5 min-h-[40px] rounded-lg hover:bg-[#f2f2f5] transition-colors group"
                   >
                     <span className={clsx('w-2.5 h-2.5 rounded-full shrink-0 transition-colors', MASTERY_COLORS[level])} />
-                    <span className="flex-1 text-[13px] text-[#626975] group-hover:text-[#21242c] leading-snug transition-colors">
+                    <span className="flex-1 text-[13px] text-[#6e6e73] group-hover:text-[#1d1d1f] leading-snug transition-colors">
                       {sec.title}
                     </span>
                     {level === 3
                       ? <CheckCircle2 size={13} className="text-[#1fab54] shrink-0" />
                       : isOpen
-                        ? <ChevronDown size={12} className="text-[#9299a5] shrink-0" />
-                        : <ChevronRight size={12} className="text-[#9299a5] shrink-0" />
+                        ? <ChevronDown size={12} className="text-[#86868b] shrink-0" />
+                        : <ChevronRight size={12} className="text-[#86868b] shrink-0" />
                     }
                   </Link>
 
                   {isOpen && (
-                    <div className="ml-5 mb-1 border-l border-[#e4e6ea] space-y-0.5">
+                    <div className="ml-5 mb-1 border-l border-[#e8e8ed] space-y-0.5">
                       {problems.map((p) => {
                         const status = getProblemStatus(p.id);
                         return (
@@ -233,16 +233,16 @@ export default function SidebarNav({ onNavigate, hideBrand = false }: SidebarNav
                             key={p.id}
                             onClick={handleNav}
                             href={`/read/chapter-2#${p.id}`}
-                            className="flex items-center gap-2 pl-3 pr-2 py-2 min-h-[36px] rounded-r-lg hover:bg-[#f0f1f3] transition-colors group"
+                            className="flex items-center gap-2 pl-3 pr-2 py-2 min-h-[36px] rounded-r-lg hover:bg-[#f2f2f5] transition-colors group"
                           >
                             {status === 'solved' ? (
                               <CheckCircle2 size={11} className="text-[#1fab54] shrink-0" />
                             ) : status === 'attempted' ? (
                               <span className="w-2 h-2 rounded-full bg-[#f5a623] shrink-0" />
                             ) : (
-                              <span className="w-2 h-2 rounded-full bg-[#e4e6ea] shrink-0" />
+                              <span className="w-2 h-2 rounded-full bg-[#e8e8ed] shrink-0" />
                             )}
-                            <span className="text-[12px] text-[#626975] group-hover:text-[#21242c] transition-colors truncate leading-snug">
+                            <span className="text-[12px] text-[#6e6e73] group-hover:text-[#1d1d1f] transition-colors truncate leading-snug">
                               {p.title}
                             </span>
                           </Link>
@@ -265,7 +265,7 @@ export default function SidebarNav({ onNavigate, hideBrand = false }: SidebarNav
             <div key={chap.id}>
               <button
                 onClick={() => toggleChapter(chap.number)}
-                className="w-full flex items-center gap-2 px-3 py-2.5 min-h-[44px] text-xs font-bold text-[#626975] uppercase tracking-wider hover:text-[#21242c] transition-colors"
+                className="w-full flex items-center gap-2 px-3 py-2.5 min-h-[44px] text-xs font-bold text-[#6e6e73] uppercase tracking-wider hover:text-[#1d1d1f] transition-colors"
               >
                 <BookOpen size={13} />
                 <span className="flex-1 text-left truncate">
@@ -287,24 +287,24 @@ export default function SidebarNav({ onNavigate, hideBrand = false }: SidebarNav
                         <Link
                           href={`/read/chapter-${chap.number}#section-${sec.id}`}
                           onClick={() => { toggleSection(secKey); handleNav(); }}
-                          className="flex items-center gap-2.5 px-3 py-2.5 min-h-[40px] rounded-lg hover:bg-[#f0f1f3] transition-colors group"
+                          className="flex items-center gap-2.5 px-3 py-2.5 min-h-[40px] rounded-lg hover:bg-[#f2f2f5] transition-colors group"
                         >
-                          <span className="text-[10px] font-bold text-[#9299a5] w-8 shrink-0">
+                          <span className="text-[10px] font-bold text-[#86868b] w-8 shrink-0">
                             {sec.id}
                           </span>
-                          <span className="flex-1 text-[13px] text-[#626975] group-hover:text-[#21242c] leading-snug transition-colors truncate">
+                          <span className="flex-1 text-[13px] text-[#6e6e73] group-hover:text-[#1d1d1f] leading-snug transition-colors truncate">
                             {sec.title}
                           </span>
                           {sec.problemCount > 0 &&
                             (secOpen ? (
-                              <ChevronDown size={12} className="text-[#9299a5] shrink-0" />
+                              <ChevronDown size={12} className="text-[#86868b] shrink-0" />
                             ) : (
-                              <ChevronRight size={12} className="text-[#9299a5] shrink-0" />
+                              <ChevronRight size={12} className="text-[#86868b] shrink-0" />
                             ))}
                         </Link>
 
                         {secOpen && sectionProblems.length > 0 && (
-                          <div className="ml-5 mb-1 border-l border-[#e4e6ea] space-y-0.5">
+                          <div className="ml-5 mb-1 border-l border-[#e8e8ed] space-y-0.5">
                             {sectionProblems.map((p) => {
                               const status = getProblemStatus(p.id);
                               return (
@@ -312,7 +312,7 @@ export default function SidebarNav({ onNavigate, hideBrand = false }: SidebarNav
                                   key={p.id}
                                   onClick={handleNav}
                                   href={`/read/chapter-${chap.number}#${p.id}`}
-                                  className="flex items-center gap-2 pl-3 pr-2 py-2 min-h-[36px] rounded-r-lg hover:bg-[#f0f1f3] transition-colors group"
+                                  className="flex items-center gap-2 pl-3 pr-2 py-2 min-h-[36px] rounded-r-lg hover:bg-[#f2f2f5] transition-colors group"
                                 >
                                   {status === 'solved' ? (
                                     <CheckCircle2
@@ -322,9 +322,9 @@ export default function SidebarNav({ onNavigate, hideBrand = false }: SidebarNav
                                   ) : status === 'attempted' ? (
                                     <span className="w-2 h-2 rounded-full bg-[#f5a623] shrink-0" />
                                   ) : (
-                                    <span className="w-2 h-2 rounded-full bg-[#e4e6ea] shrink-0" />
+                                    <span className="w-2 h-2 rounded-full bg-[#e8e8ed] shrink-0" />
                                   )}
-                                  <span className="text-[12px] text-[#626975] group-hover:text-[#21242c] transition-colors truncate leading-snug">
+                                  <span className="text-[12px] text-[#6e6e73] group-hover:text-[#1d1d1f] transition-colors truncate leading-snug">
                                     {p.title}
                                   </span>
                                 </Link>
@@ -342,10 +342,10 @@ export default function SidebarNav({ onNavigate, hideBrand = false }: SidebarNav
         })}
 
         {/* Effective C++ */}
-        <div className="mt-3 pt-3 border-t border-[#e4e6ea]">
+        <div className="mt-3 pt-3 border-t border-[#e8e8ed]">
           <button
             onClick={() => setEcppOpen(!ecppOpen)}
-            className="w-full flex items-center gap-2 px-3 py-2.5 min-h-[44px] text-xs font-bold text-[#626975] uppercase tracking-wider hover:text-[#21242c] transition-colors"
+            className="w-full flex items-center gap-2 px-3 py-2.5 min-h-[44px] text-xs font-bold text-[#6e6e73] uppercase tracking-wider hover:text-[#1d1d1f] transition-colors"
           >
             <BookOpen size={13} />
             <span className="flex-1 text-left truncate">Effective C++ · Meyers</span>
@@ -357,12 +357,12 @@ export default function SidebarNav({ onNavigate, hideBrand = false }: SidebarNav
               <Link
                 href="/read/effective-cpp"
                 onClick={handleNav}
-                className="flex items-center gap-2.5 px-3 py-2 min-h-[40px] rounded-lg hover:bg-[#f0f1f3] transition-colors group"
+                className="flex items-center gap-2.5 px-3 py-2 min-h-[40px] rounded-lg hover:bg-[#f2f2f5] transition-colors group"
               >
-                <span className="w-4 h-4 rounded-md bg-[#1865f2] text-white flex items-center justify-center text-[9px] font-semibold shrink-0">
+                <span className="w-4 h-4 rounded-md bg-[#0071e3] text-white flex items-center justify-center text-[9px] font-semibold shrink-0">
                   55
                 </span>
-                <span className="flex-1 text-[12px] text-[#626975] group-hover:text-[#21242c] transition-colors truncate">
+                <span className="flex-1 text-[12px] text-[#6e6e73] group-hover:text-[#1d1d1f] transition-colors truncate">
                   All items
                 </span>
               </Link>
@@ -372,33 +372,33 @@ export default function SidebarNav({ onNavigate, hideBrand = false }: SidebarNav
                   <div key={ec.number}>
                     <button
                       onClick={() => toggleEcppChapter(ec.number)}
-                      className="w-full flex items-center gap-2.5 px-3 py-2 min-h-[40px] rounded-lg hover:bg-[#f0f1f3] transition-colors group"
+                      className="w-full flex items-center gap-2.5 px-3 py-2 min-h-[40px] rounded-lg hover:bg-[#f2f2f5] transition-colors group"
                     >
-                      <span className="text-[10px] font-bold text-[#9299a5] w-8 shrink-0">
+                      <span className="text-[10px] font-bold text-[#86868b] w-8 shrink-0">
                         Ch {ec.number}
                       </span>
-                      <span className="flex-1 text-[12px] text-[#626975] group-hover:text-[#21242c] leading-snug transition-colors text-left truncate">
+                      <span className="flex-1 text-[12px] text-[#6e6e73] group-hover:text-[#1d1d1f] leading-snug transition-colors text-left truncate">
                         {ec.title}
                       </span>
                       {open ? (
-                        <ChevronDown size={12} className="text-[#9299a5] shrink-0" />
+                        <ChevronDown size={12} className="text-[#86868b] shrink-0" />
                       ) : (
-                        <ChevronRight size={12} className="text-[#9299a5] shrink-0" />
+                        <ChevronRight size={12} className="text-[#86868b] shrink-0" />
                       )}
                     </button>
                     {open && (
-                      <div className="ml-5 mb-1 border-l border-[#e4e6ea] space-y-0.5">
+                      <div className="ml-5 mb-1 border-l border-[#e8e8ed] space-y-0.5">
                         {ec.items.map((it) => (
                           <Link
                             key={it.item}
                             onClick={handleNav}
                             href={`/read/effective-cpp/${it.item}`}
-                            className="flex items-center gap-2 pl-3 pr-2 py-2 min-h-[36px] rounded-r-lg hover:bg-[#f0f1f3] transition-colors group"
+                            className="flex items-center gap-2 pl-3 pr-2 py-2 min-h-[36px] rounded-r-lg hover:bg-[#f2f2f5] transition-colors group"
                           >
-                            <span className="text-[10px] font-semibold text-[#9299a5] tabular-nums shrink-0 w-7">
+                            <span className="text-[10px] font-semibold text-[#86868b] tabular-nums shrink-0 w-7">
                               #{it.item}
                             </span>
-                            <span className="text-[12px] text-[#626975] group-hover:text-[#21242c] transition-colors truncate leading-snug">
+                            <span className="text-[12px] text-[#6e6e73] group-hover:text-[#1d1d1f] transition-colors truncate leading-snug">
                               {it.title.replace(/\.$/, '')}
                             </span>
                           </Link>
@@ -413,10 +413,10 @@ export default function SidebarNav({ onNavigate, hideBrand = false }: SidebarNav
         </div>
 
         {/* Competitive Programmer's Handbook */}
-        <div className="mt-3 pt-3 border-t border-[#e4e6ea]">
+        <div className="mt-3 pt-3 border-t border-[#e8e8ed]">
           <button
             onClick={() => setCphOpen(!cphOpen)}
-            className="w-full flex items-center gap-2 px-3 py-2.5 min-h-[44px] text-xs font-bold text-[#626975] uppercase tracking-wider hover:text-[#21242c] transition-colors"
+            className="w-full flex items-center gap-2 px-3 py-2.5 min-h-[44px] text-xs font-bold text-[#6e6e73] uppercase tracking-wider hover:text-[#1d1d1f] transition-colors"
           >
             <BookOpen size={13} />
             <span className="flex-1 text-left truncate">CP Handbook · Laaksonen</span>
@@ -428,12 +428,12 @@ export default function SidebarNav({ onNavigate, hideBrand = false }: SidebarNav
               <Link
                 href="/read/competitive-programmers-handbook"
                 onClick={handleNav}
-                className="flex items-center gap-2.5 px-3 py-2 min-h-[40px] rounded-lg hover:bg-[#f0f1f3] transition-colors group"
+                className="flex items-center gap-2.5 px-3 py-2 min-h-[40px] rounded-lg hover:bg-[#f2f2f5] transition-colors group"
               >
-                <span className="w-4 h-4 rounded-md bg-[#1865f2] text-white flex items-center justify-center text-[9px] font-semibold shrink-0">
+                <span className="w-4 h-4 rounded-md bg-[#0071e3] text-white flex items-center justify-center text-[9px] font-semibold shrink-0">
                   30
                 </span>
-                <span className="flex-1 text-[12px] text-[#626975] group-hover:text-[#21242c] transition-colors truncate">
+                <span className="flex-1 text-[12px] text-[#6e6e73] group-hover:text-[#1d1d1f] transition-colors truncate">
                   All chapters
                 </span>
               </Link>
@@ -443,33 +443,33 @@ export default function SidebarNav({ onNavigate, hideBrand = false }: SidebarNav
                   <div key={part.number}>
                     <button
                       onClick={() => toggleCphPart(part.number)}
-                      className="w-full flex items-center gap-2.5 px-3 py-2 min-h-[40px] rounded-lg hover:bg-[#f0f1f3] transition-colors group"
+                      className="w-full flex items-center gap-2.5 px-3 py-2 min-h-[40px] rounded-lg hover:bg-[#f2f2f5] transition-colors group"
                     >
-                      <span className="text-[10px] font-bold text-[#9299a5] w-8 shrink-0">
+                      <span className="text-[10px] font-bold text-[#86868b] w-8 shrink-0">
                         Pt {part.roman}
                       </span>
-                      <span className="flex-1 text-[12px] text-[#626975] group-hover:text-[#21242c] leading-snug transition-colors text-left truncate">
+                      <span className="flex-1 text-[12px] text-[#6e6e73] group-hover:text-[#1d1d1f] leading-snug transition-colors text-left truncate">
                         {part.title}
                       </span>
                       {open ? (
-                        <ChevronDown size={12} className="text-[#9299a5] shrink-0" />
+                        <ChevronDown size={12} className="text-[#86868b] shrink-0" />
                       ) : (
-                        <ChevronRight size={12} className="text-[#9299a5] shrink-0" />
+                        <ChevronRight size={12} className="text-[#86868b] shrink-0" />
                       )}
                     </button>
                     {open && (
-                      <div className="ml-5 mb-1 border-l border-[#e4e6ea] space-y-0.5">
+                      <div className="ml-5 mb-1 border-l border-[#e8e8ed] space-y-0.5">
                         {part.chapters.map((ch) => (
                           <Link
                             key={ch.chapter}
                             onClick={handleNav}
                             href={`/read/competitive-programmers-handbook/${ch.chapter}`}
-                            className="flex items-center gap-2 pl-3 pr-2 py-2 min-h-[36px] rounded-r-lg hover:bg-[#f0f1f3] transition-colors group"
+                            className="flex items-center gap-2 pl-3 pr-2 py-2 min-h-[36px] rounded-r-lg hover:bg-[#f2f2f5] transition-colors group"
                           >
-                            <span className="text-[10px] font-semibold text-[#9299a5] tabular-nums shrink-0 w-7">
+                            <span className="text-[10px] font-semibold text-[#86868b] tabular-nums shrink-0 w-7">
                               Ch {ch.chapter}
                             </span>
-                            <span className="text-[12px] text-[#626975] group-hover:text-[#21242c] transition-colors truncate leading-snug">
+                            <span className="text-[12px] text-[#6e6e73] group-hover:text-[#1d1d1f] transition-colors truncate leading-snug">
                               {ch.title}
                             </span>
                           </Link>
@@ -484,10 +484,10 @@ export default function SidebarNav({ onNavigate, hideBrand = false }: SidebarNav
         </div>
 
         {/* Art of Problem Solving */}
-        <div className="mt-3 pt-3 border-t border-[#e4e6ea]">
+        <div className="mt-3 pt-3 border-t border-[#e8e8ed]">
           <button
             onClick={() => setAopsOpen(!aopsOpen)}
-            className="w-full flex items-center gap-2 px-3 py-2.5 min-h-[44px] text-xs font-bold text-[#626975] uppercase tracking-wider hover:text-[#21242c] transition-colors"
+            className="w-full flex items-center gap-2 px-3 py-2.5 min-h-[44px] text-xs font-bold text-[#6e6e73] uppercase tracking-wider hover:text-[#1d1d1f] transition-colors"
           >
             <BookOpen size={13} />
             <span className="flex-1 text-left truncate">AoPS Vol. 1 · Lehoczky &amp; Rusczyk</span>
@@ -499,12 +499,12 @@ export default function SidebarNav({ onNavigate, hideBrand = false }: SidebarNav
               <Link
                 href="/read/aops-vol1"
                 onClick={handleNav}
-                className="flex items-center gap-2.5 px-3 py-2 min-h-[40px] rounded-lg hover:bg-[#f0f1f3] transition-colors group"
+                className="flex items-center gap-2.5 px-3 py-2 min-h-[40px] rounded-lg hover:bg-[#f2f2f5] transition-colors group"
               >
-                <span className="w-4 h-4 rounded-md bg-[#1865f2] text-white flex items-center justify-center text-[9px] font-semibold shrink-0">
+                <span className="w-4 h-4 rounded-md bg-[#0071e3] text-white flex items-center justify-center text-[9px] font-semibold shrink-0">
                   {aopsVol1Chapters.length}
                 </span>
-                <span className="flex-1 text-[12px] text-[#626975] group-hover:text-[#21242c] transition-colors truncate">
+                <span className="flex-1 text-[12px] text-[#6e6e73] group-hover:text-[#1d1d1f] transition-colors truncate">
                   All chapters
                 </span>
               </Link>
@@ -513,17 +513,17 @@ export default function SidebarNav({ onNavigate, hideBrand = false }: SidebarNav
                   key={ch.number}
                   onClick={handleNav}
                   href={`/read/aops-vol1/${ch.number}`}
-                  className="flex items-center gap-2.5 px-3 py-2 min-h-[40px] rounded-lg hover:bg-[#f0f1f3] transition-colors group"
+                  className="flex items-center gap-2.5 px-3 py-2 min-h-[40px] rounded-lg hover:bg-[#f2f2f5] transition-colors group"
                 >
-                  <span className="text-[10px] font-bold text-[#9299a5] w-8 shrink-0">
+                  <span className="text-[10px] font-bold text-[#86868b] w-8 shrink-0">
                     Ch {ch.number}
                   </span>
-                  <span className="flex-1 text-[12px] text-[#626975] group-hover:text-[#21242c] leading-snug transition-colors text-left truncate">
+                  <span className="flex-1 text-[12px] text-[#6e6e73] group-hover:text-[#1d1d1f] leading-snug transition-colors text-left truncate">
                     {ch.title}
                   </span>
                 </Link>
               ))}
-              <div className="px-3 py-1.5 text-[10px] text-[#9299a5] italic">
+              <div className="px-3 py-1.5 text-[10px] text-[#86868b] italic">
                 Ch {aopsVol1Chapters.length + 1}–{AOPS_VOL1_TOTAL_CHAPTERS} coming soon
               </div>
             </div>
@@ -532,7 +532,7 @@ export default function SidebarNav({ onNavigate, hideBrand = false }: SidebarNav
       </div>
 
       {/* Bottom — settings */}
-      <div className="px-3 pb-4 pt-2 border-t border-[#e4e6ea] space-y-0.5 shrink-0">
+      <div className="px-3 pb-4 pt-2 border-t border-[#e8e8ed] space-y-0.5 shrink-0">
         <Link
           href="/settings"
           onClick={handleNav}

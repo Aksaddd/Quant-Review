@@ -88,7 +88,7 @@ export default function ChapterReader({ chapter, prevChapter, nextChapter }: Cha
             <Link
               href="/dashboard"
               aria-label="Back to dashboard"
-              className="lg:hidden w-9 h-9 -ml-1.5 flex items-center justify-center rounded-full text-[#626975] hover:text-[#21242c] hover:bg-[#f0f1f3] transition-colors shrink-0"
+              className="lg:hidden w-9 h-9 -ml-1.5 flex items-center justify-center rounded-full text-[#6e6e73] hover:text-[#1d1d1f] hover:bg-[#f2f2f5] transition-colors shrink-0"
             >
               <ChevronLeft size={18} />
             </Link>
@@ -172,33 +172,33 @@ export default function ChapterReader({ chapter, prevChapter, nextChapter }: Cha
         </div>
 
         {/* Table of contents — mirrors ch 2 TableOfContents */}
-        <div className="bg-white border border-[#e4e6ea] rounded-lg overflow-hidden mb-6">
+        <div className="bg-white border border-[#e8e8ed] rounded-lg overflow-hidden mb-6">
           <button
-            className="w-full flex items-center gap-2 px-4 py-3 text-sm font-semibold text-[#21242c] hover:bg-[#f7f8fa] transition-colors"
+            className="w-full flex items-center gap-2 px-4 py-3 text-sm font-semibold text-[#1d1d1f] hover:bg-[#f5f5f7] transition-colors"
             onClick={() => setTocOpen(!tocOpen)}
           >
-            <List size={15} className="text-[#626975]" />
+            <List size={15} className="text-[#6e6e73]" />
             <span className="flex-1 text-left">Table of Contents</span>
-            <span className="text-xs text-[#9299a5] font-normal">
+            <span className="text-xs text-[#86868b] font-normal">
               {solvedCount}/{totalProblems} solved
             </span>
             {tocOpen ? (
-              <ChevronDown size={14} className="text-[#9299a5]" />
+              <ChevronDown size={14} className="text-[#86868b]" />
             ) : (
-              <ChevronRight size={14} className="text-[#9299a5]" />
+              <ChevronRight size={14} className="text-[#86868b]" />
             )}
           </button>
 
           {tocOpen && (
-            <div className="border-t border-[#e4e6ea] max-h-[60vh] overflow-y-auto">
+            <div className="border-t border-[#e8e8ed] max-h-[60vh] overflow-y-auto">
               {chapter.sections.map((sec) => {
                 const sectionProblems = sec.blocks
                   .filter((b) => b.kind === 'problem')
                   .map((b: any) => b.problem as Problem);
                 return (
                   <div key={sec.id}>
-                    <div className="px-4 py-2 bg-[#f7f8fa] sticky top-0 z-10 border-b border-[#e4e6ea]">
-                      <p className="text-[10px] font-bold uppercase tracking-wider text-[#9299a5]">
+                    <div className="px-4 py-2 bg-[#f5f5f7] sticky top-0 z-10 border-b border-[#e8e8ed]">
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-[#86868b]">
                         {sec.id} · {sec.title}
                       </p>
                     </div>
@@ -206,9 +206,9 @@ export default function ChapterReader({ chapter, prevChapter, nextChapter }: Cha
                       <a
                         href={`#section-${sec.id}`}
                         onClick={() => setTocOpen(false)}
-                        className="flex items-center gap-3 px-4 py-2 text-sm text-[#626975] hover:bg-[#f7f8fa] hover:text-[#21242c] transition-colors"
+                        className="flex items-center gap-3 px-4 py-2 text-sm text-[#6e6e73] hover:bg-[#f5f5f7] hover:text-[#1d1d1f] transition-colors"
                       >
-                        <Circle size={13} className="text-[#c8ccd4] shrink-0" />
+                        <Circle size={13} className="text-[#d2d2d7] shrink-0" />
                         <span className="italic">Reference section — no worked problems</span>
                       </a>
                     ) : (
@@ -225,13 +225,13 @@ export default function ChapterReader({ chapter, prevChapter, nextChapter }: Cha
                                   ${
                                     isActive
                                       ? 'bg-[var(--ka-blue-light)] text-[var(--ka-blue)] font-semibold'
-                                      : 'text-[#626975] hover:bg-[#f7f8fa] hover:text-[#21242c]'
+                                      : 'text-[#6e6e73] hover:bg-[#f5f5f7] hover:text-[#1d1d1f]'
                                   }`}
                               >
                                 {status === 'solved' ? (
                                   <CheckCircle2 size={13} className="text-[#1fab54] shrink-0" />
                                 ) : (
-                                  <Circle size={13} className="text-[#c8ccd4] shrink-0" />
+                                  <Circle size={13} className="text-[#d2d2d7] shrink-0" />
                                 )}
                                 <span className="truncate">{p.title}</span>
                               </a>
