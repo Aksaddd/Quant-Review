@@ -9,7 +9,7 @@ import {
   aopsFiguresOfChapter,
   type AopsChapter,
 } from '@/data/aops-vol1';
-import { AOPS_COURSE, AOPS_COURSE_CHAPTERS, PART_OF_CHAPTER, aopsHref } from '@/data/aops-course';
+import { AOPS_COURSE_CHAPTERS, PART_OF_CHAPTER, aopsHref } from '@/data/aops-course';
 import { AOPS_CONTENT_DIR as CONTENT_DIR, aopsSectionsOf } from '@/lib/aops-sections';
 import { AopsChapterHeader, AopsReadingBody, AopsChapterFooter } from '@/components/course/AopsChapterChrome';
 
@@ -207,7 +207,7 @@ export default async function AopsVol1ChapterPage({
       <AopsChapterHeader
         number={chapter.number}
         title={chapter.title}
-        meta={`${AOPS_COURSE.code} · pp ${chapter.bookPages[0]}–${chapter.bookPages[1]}`}
+        meta={`AoPS Vol. 1 · pp ${chapter.bookPages[0]}–${chapter.bookPages[1]}`}
         intro={intro}
         sections={sections}
       />

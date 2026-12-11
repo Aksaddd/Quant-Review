@@ -1,7 +1,6 @@
 /**
- * MATH 101 — AoPS Vol. 1 presented as a Eureka class, the way QUANT 101
- * presents Zhou's guide: a course code, a line under it, the readings as
- * numbered chapters grouped into parts, and a syllabus.
+ * AoPS Vol. 1 as a book in the library: its chapters as Eureka's numbered
+ * rows, grouped into three parts, with read progress.
  *
  * Client-safe: no fs. Section lists are parsed from the chapter markdown
  * on the server (see src/lib/aops-sections.ts).
@@ -10,18 +9,8 @@ import { aopsVol1Chapters, type AopsChapter } from '@/data/aops-vol1';
 
 export const AOPS_BASE = '/read/aops-vol1';
 
-export const AOPS_COURSE = {
-  code: 'MATH 101',
-  title: 'The Basics of Problem Solving',
-  line: 'MATH 101 · The Basics of Problem Solving · AoPS Vol. 1',
-  book: 'The Art of Problem Solving, Volume 1: The Basics',
-  author: 'Sandor Lehoczky & Richard Rusczyk',
-};
-
 export const aopsHref = {
   home: AOPS_BASE,
-  readings: `${AOPS_BASE}/readings`,
-  syllabus: `${AOPS_BASE}/syllabus`,
   chapter: (n: number) => `${AOPS_BASE}/${n}`,
 };
 
@@ -84,6 +73,3 @@ export const AOPS_COURSE_CHAPTERS: AopsCourseChapter[] = aopsVol1Chapters.map((c
 }));
 
 export const AOPS_TOTAL_PAGES = AOPS_COURSE_CHAPTERS.reduce((n, c) => n + c.pages, 0);
-
-/** Is this pathname inside the MATH 101 course? */
-export const isAopsPath = (p: string) => p === AOPS_BASE || p.startsWith(`${AOPS_BASE}/`);

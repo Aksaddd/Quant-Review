@@ -1,9 +1,9 @@
 'use client';
 
 /**
- * MATH 101 progress: the chapters marked as read and the last chapter
- * opened, so the course home can say "Continue" and the readings can
- * show what is done.
+ * AoPS Vol. 1 progress: the chapters marked as read and the last chapter
+ * opened, so the book home can show where to continue and what is
+ * done.
  */
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';

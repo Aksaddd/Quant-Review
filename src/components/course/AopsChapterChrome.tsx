@@ -18,7 +18,7 @@ interface HeaderProps {
 }
 
 /**
- * The top of a MATH 101 reading: the Eureka reading header with the
+ * The top of an AoPS chapter: the Eureka reading header with the
  * chapter's sections, and a "Mark as read" pill that feeds the course's
  * progress. Opening a chapter records it as the place to continue from.
  */
@@ -48,7 +48,7 @@ export function AopsChapterHeader({ number, title, meta, intro, sections }: Head
       solved={0}
       total={0}
       sections={sections}
-      backHref={aopsHref.readings}
+      backHref={aopsHref.home}
       of={total}
       drillHref={null}
       status={`${readCount} of ${total} chapters read${done ? ' · this one done' : ''}`}
@@ -91,7 +91,7 @@ export function AopsChapterFooter({ number, prev, next }: { number: number; prev
         <div>
           <b className="block text-[16px]">{done ? 'Chapter read' : 'Finished this chapter?'}</b>
           <small className="text-[13.5px] text-[#6e6e73]">
-            {done ? 'It counts toward your MATH 101 progress.' : 'Mark it read to track your progress through the course.'}
+            {done ? 'It counts toward your progress through the book.' : 'Mark it read to track your progress through the book.'}
           </small>
         </div>
         {!done && (
@@ -100,7 +100,7 @@ export function AopsChapterFooter({ number, prev, next }: { number: number; prev
           </button>
         )}
       </div>
-      <ChapterPager prev={prev} next={next} libraryHref={aopsHref.readings} />
+      <ChapterPager prev={prev} next={next} libraryHref={aopsHref.home} />
     </div>
   );
 }
