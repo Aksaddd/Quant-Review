@@ -1250,6 +1250,12 @@ a.eu-card:hover { transform: translateY(-3px); box-shadow: 0 12px 30px -12px rgb
 .eu-catalog h2, .eu-about h2 { margin: 10px 0 0; font: 700 clamp(34px, 5vw, 56px)/1.06 var(--eu-display); letter-spacing: -.03em; }
 .eu-catsub { margin: 14px auto 0; font: 400 clamp(18px, 2.2vw, 21px)/1.4 var(--eu-display); color: rgba(235,238,245,.72); max-width: 30em; }
 .eu-catrow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px; max-width: 980px; margin: 54px auto 0; text-align: left; }
+.eu-catgrp { max-width: 980px; margin: 54px auto 0; text-align: left; }
+.eu-catgrp + .eu-catgrp { margin-top: 46px; }
+.eu-catgrp h3 { display: flex; align-items: baseline; gap: 10px; margin: 0; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,.12);
+  font: 600 20px/1.2 var(--eu-display); letter-spacing: -.015em; color: #f5f5f7; }
+.eu-catgrp h3 span { font: 400 13.5px/1 var(--eu-body); color: rgba(235,238,245,.55); letter-spacing: 0; }
+.eu-catgrp .eu-catrow { margin-top: 26px; }
 .eu-catrow a { display: block; color: inherit; }
 .eu-catrow .eu-cover { font-size: clamp(7px, 1.05vw, 10.5px); box-shadow: 0 30px 60px -20px rgba(0,0,0,.9), 0 0 0 1px rgba(255,255,255,.08); }
 .eu-catrow a:hover .eu-cover { transform: translateY(-6px); }
@@ -1260,6 +1266,7 @@ a.eu-card:hover { transform: translateY(-3px); box-shadow: 0 12px 30px -12px rgb
   .eu-top nav { display: none; }
   .eu-top { justify-content: space-between; }
   .eu-catrow { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 22px; max-width: 420px; }
+  .eu-catgrp { max-width: 420px; }
 }
 
 .eu-about { position: relative; z-index: 2; max-width: 980px; margin: 0 auto; padding: 110px 22px 40px; text-align: center; }

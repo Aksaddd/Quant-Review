@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import { BookOpen, Brain, Layers, Repeat, Search, User } from 'lucide-react';
-import { BOOKS } from '@/data/library';
+import { BOOKS, SUBJECTS } from '@/data/library';
 import BookCover from '@/components/library/BookCover';
 
 /**
@@ -90,16 +90,28 @@ export default function EurekaLanding() {
         <p className="eu-eye">Books on Quant Review</p>
         <h2>Find your book.</h2>
         <p className="eu-catsub">Every book opens as an interactive reader, with problems you solve and cards you keep.</p>
-        <div className="eu-catrow">
-          {BOOKS.map((b) => (
-            <Link key={b.id} href={b.href}>
-              <BookCover book={b} />
-              <b>{b.short}</b>
-              <small>{b.author}<br />{b.stats}</small>
-              <em>Open ›</em>
-            </Link>
-          ))}
-        </div>
+        {SUBJECTS.map((subj) => {
+          const inSubj = BOOKS.filter((b) => b.subject === subj);
+          if (inSubj.length === 0) return null;
+          return (
+            <div key={subj} className="eu-catgrp">
+              <h3>
+                {subj}
+                <span>{inSubj.length} {inSubj.length === 1 ? 'book' : 'books'}</span>
+              </h3>
+              <div className="eu-catrow">
+                {inSubj.map((b) => (
+                  <Link key={b.id} href={b.href}>
+                    <BookCover book={b} />
+                    <b>{b.short}</b>
+                    <small>{b.author}<br />{b.stats}</small>
+                    <em>Open ›</em>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          );
+        })}
       </section>
 
       {/* 3. About */}
